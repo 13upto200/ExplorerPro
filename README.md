@@ -731,4 +731,4 @@ Dieses Projekt wird unentgeltlich als Open-Source-Software bereitgestellt [§ 52
 
 *This project is provided free of charge as open-source software under statutory gratuitous terms [§ 521 BGB]. Liability is strictly limited to intent and gross negligence. No warranty, maintenance guarantee, or fitness for a particular purpose is assumed. Use at your own risk.*
 
-Security vulnerability inquiries and reports are handled with a committed **48-hour response SLA** and 5-day initial triage window as defined in [SECURITY.md](SECURITY.md).
+Security vulnerability inquiries and reports are handled with a targeted **48-hour response SLA** and 5-day initial triage window as defined in [SECURITY.md](SECURITY.md).

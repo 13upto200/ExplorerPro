@@ -700,7 +700,7 @@ Strategische Marketingpläne, Suchbegriffe und Zielgruppen werden in [MARKETING-
 <a id="geschwister-oekosystem"></a>
 ## 18. Sicherheitsrichtlinie & Geschwister-Ökosystem
 
-ExplorerPro ist Teil der **open-bricks** Open-Source-Familie und arbeitet eng mit verwandten Desktop-Werkzeugen, Dokumentenprozessoren und MCP-Infrastrukturen zusammen. Sicherheitsmeldungen nimmt unser Team gemäß [SECURITY.md](SECURITY.md) entgegen (verbindliches 48-Stunden-Reaktions- / 5-Tage-Triage-SLA).
+ExplorerPro ist Teil der **open-bricks** Open-Source-Familie und arbeitet eng mit verwandten Desktop-Werkzeugen, Dokumentenprozessoren und MCP-Infrastrukturen zusammen. Sicherheitsmeldungen nimmt unser Team gemäß [SECURITY.md](SECURITY.md) entgegen (angestrebtes 48-Stunden-Reaktions- / 5-Tage-Triage-SLA).
 
 ### Rechtlicher Hinweis (§ 521 BGB Gefälligkeitsrecht)
 
@@ -735,4 +735,4 @@ Dieses Projekt wird unentgeltlich als Open-Source-Software bereitgestellt [§ 52
 
 *This project is provided free of charge as open-source software under statutory gratuitous terms [§ 521 BGB]. Liability is strictly limited to intent and gross negligence. No warranty, maintenance guarantee, or fitness for a particular purpose is assumed. Use at your own risk.*
 
-Sicherheitsanfragen und Schwachstellenmeldungen werden gemäß [SECURITY.md](SECURITY.md) mit einem verbindlichen **48-Stunden-Reaktions-SLA** und einer Ersteinstufung innerhalb von 5 Werktagen bearbeitet.
+Sicherheitsanfragen und Schwachstellenmeldungen werden gemäß [SECURITY.md](SECURITY.md) mit einem angestrebten **48-Stunden-Reaktions-SLA** und einer Ersteinstufung innerhalb von 5 Werktagen bearbeitet.

@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 ## Deutsch
 
 ### Sicherheitsphilosophie & Leitlinien
@@ -30,10 +34,7 @@ Wenn Sie eine Sicherheitslücke oder ein kritisches Integritätsproblem in Explo
    - Wählen Sie **Report a vulnerability** ([Direktlink](https://github.com/file-bricks/ExplorerPro/security/advisories/new))
    - Beschreiben Sie das Verhalten, Schritte zur Reproduktion und mögliche Auswirkungen
 2. **Direkter E-Mail-Kontakt:** Alternativ können Sie sich direkt an unsere Sicherheitskoordinatoren wenden:
-   - `security@file-bricks.org`
-   - `security@ellmos.ai`
-   - `support@lukasgeiger.com`
-   - `lukas@open-bricks.org`
+   - `kontakt@lukas-geiger-ai.de`
 
 Bitte öffnen Sie für Sicherheitslücken **keine öffentlichen Issues** und veröffentlichen Sie keine sensiblen Dateiinhalte oder Pfade. Bestätigte Sicherheitsprobleme werden mit höchster Priorität behoben.
 
@@ -73,10 +74,7 @@ If you discover a security vulnerability or privacy exposure in ExplorerPro:
    - Click **Report a vulnerability** ([Direct Link](https://github.com/file-bricks/ExplorerPro/security/advisories/new))
    - Provide reproduction steps, affected environment, and potential impact
 2. **Direct Security Email:** Alternatively, email our security coordinators directly:
-   - `security@file-bricks.org`
-   - `security@ellmos.ai`
-   - `support@lukasgeiger.com`
-   - `lukas@open-bricks.org`
+   - `kontakt@lukas-geiger-ai.de`
 
 Please **do not disclose vulnerabilities in public issues**. Confirmed security patches are prioritized and released promptly.
 
