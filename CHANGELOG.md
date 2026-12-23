@@ -398,7 +398,7 @@ ExplorerPro 1.0.8
   - Erweiterte Suchbegriffe (Keywords) für Portfolio- und Paketmanager-Auffindbarkeit.
 - **Zweisprachige Sicherheitsrichtlinie (`SECURITY.md`)**:
   - Vollständige zweisprachige Sicherheitsrichtlinie (Deutsch & Englisch) mit verbindlichen Garantien für Local-First & Zero-Egress (100% Offline-Betrieb, 0 Telemetrie, keine Cloud-Abhängigkeit), unprivilegierten User-Mode (Non-Elevation), destruktive Dateisicherheit (Bestätigungsdialoge, Papierkorb-Integration), isolierte SQLite/FTS5-Datenbanken und host-lokale Datenisolation.
-  - Dokumentierte direkte Sicherheitskontakte (`former contact address`) sowie GitHub Private Vulnerability Reporting Link.
+  - Dokumentierte direkte Sicherheitskontakte (`security@file-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com`, `lukas@open-bricks.org`) sowie GitHub Private Vulnerability Reporting Link.
 - **Erweiterte Metadaten- & Governance-Vertragstests (`tests/test_metadata_contract.py`)**:
   - Neue automatisierte Contract-Tests für CI-Workflow-Integrität (`test_ci_workflow_integrity`), PEP 621 Classifiers & Projekt-URLs (`test_pyproject_pep621_classifiers_and_urls`), zweisprachige Sicherheitsrichtlinie (`test_security_policy`) und Versionsparität (`test_version_parity`).
 - **Barrierefreiheit (A11y) & UX-Verbesserungen (`src/gui/`, `src/modules/`, `tests/test_ui_accessibility.py`)**:

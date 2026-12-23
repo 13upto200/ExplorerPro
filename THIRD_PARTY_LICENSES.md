@@ -89,7 +89,7 @@ All dependencies adhere to core architectural guarantees:
 | **INV-PRIV-07** | Real-Time Privacy & Secret Watchdog | Continuous regex scanner detecting API keys, private certificates, and secrets | **VERIFIED** |
 | **INV-I18N-08** | Universal 6-Language Dynamic Parity | 100% dynamic UI localization parity across EN, DE, ES, ZH, JA, RU | **VERIFIED** |
 | **INV-EXP-09** | Sanitized Redacted Workspace Export | `explorerpro-workspace-v1` format excludes absolute user paths and arguments | **VERIFIED** |
-| **INV-SLA-10** | AGPL-3.0 Governance & 48h Response SLA | Strict AGPL-3.0 copyleft alignment and committed 48-hour security response SLA | **VERIFIED** |
+| **INV-SLA-10** | AGPL-3.0 Governance & 48h Response SLA | Strict AGPL-3.0 copyleft alignment and targeted 48-hour security response SLA | **VERIFIED** |
 
 ---
 

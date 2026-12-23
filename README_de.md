@@ -7,15 +7,10 @@ Der aktuelle Quellcode zeigt in der Ordner-Seitenleiste die Speicherbelegung je 
 [English](README.md) | **[Deutsch](README_de.md)** | [Español](README_es.md) | [Maschinenlesbarer Kontext (llms.txt)](llms.txt)
 
 [![CI](https://github.com/file-bricks/ExplorerPro/actions/workflows/ci.yml/badge.svg)](https://github.com/file-bricks/ExplorerPro/actions/workflows/ci.yml)
-[![Tests: 420+ bestanden](https://img.shields.io/badge/Tests-420%2B%20bestanden-brightgreen.svg)](tests/)
 [![Python 3.10--3.12](https://img.shields.io/badge/Python-3.10--3.12-blue.svg)](https://www.python.org/)
 [![Plattform: Windows | Linux | macOS](https://img.shields.io/badge/Plattform-Windows%20%7C%20Linux%20%7C%20macOS-informational.svg)](https://github.com/file-bricks/ExplorerPro)
 [![UI: PySide6 (Qt6)](https://img.shields.io/badge/UI-PySide6%20(Qt6)-informational.svg)](src/gui/)
-[![Datenschutz: 100% Local--First](https://img.shields.io/badge/Datenschutz-100%25%20Local--First-blueviolet.svg)](PRIVACY_POLICY.md)
 [![Sicherheit: RunAsInvoker Non--Elevation](https://img.shields.io/badge/Sicherheit-RunAsInvoker%20Non--Elevation-blue.svg)](SECURITY.md)
-[![Sicherheits-SLA: 48h SLA / 5d Triage](https://img.shields.io/badge/Sicherheits--SLA-48h%20SLA%20%2F%205d%20Triage-success.svg)](SECURITY.md)
-[![Drittanbieter: Geprüft](https://img.shields.io/badge/Drittanbieter-Gepr%C3%BCft-success.svg)](THIRD_PARTY_LICENSES.md)
-[![Marketing: Geprüft](https://img.shields.io/badge/Marketing-Gepr%C3%BCft-blueviolet.svg)](MARKETING-LOG.txt)
 [![Code-Stil: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Lizenz: AGPL v3](https://img.shields.io/badge/Lizenz-AGPL%20v3-blue.svg)](LICENSE)
 [![Urheberrecht: NOTICE](https://img.shields.io/badge/Urheberrecht-NOTICE-blue.svg)](NOTICE)
@@ -38,7 +33,7 @@ Der aktuelle Quellcode zeigt in der Ordner-Seitenleiste die Speicherbelegung je 
 1. [Funktionen & Kernkompetenzen](#1-funktionen)
 2. [Systemarchitektur & Datenfluss](#2-architektur)
 3. [Zielgruppen & Auffindbarkeit](#3-zielgruppen--auffindbarkeit)
-4. [Vergleichsmatrix gegenüber Alternativen](#4-vergleichsmatrix-gegenueber-alternativen)
+4. [Eigenschaften im Überblick](#4-vergleichsmatrix-gegenueber-alternativen)
 5. [Duale Mermaid-Diagramme](#5-duale-mermaid-diagramme)
 6. [Governance- & Laufzeit-Invarianten](#6-governance--laufzeit-invarianten)
 7. [Multi-Tab-Browser & Sofort-Vorschau](#7-multi-tab-browser--sofort-vorschau)
@@ -204,19 +199,6 @@ ExplorerPro trennt Benutzeroberflächen-Präsentation, Anwendungs-Lebenszyklusko
   - *Schmerzpunkt:* Instabile Desktop-GUI-Automatisierungen, unbemerkte Dateiüberschreibungen, hartcodierte Benutzerpfade und fehlende maschinenlesbare Kontextdefinitionen.
   - *Lösung durch ExplorerPro:* Bereinigter Workspace-Profilexport (`explorerpro-workspace-v1.json`), automatisierte Vertragstestsuiten, maschinenlesbarer `llms.txt`-Kontextindex und strikte Non-Elevation-Sicherheitsverträge.
 
-### Suchbegriffe mit hoher Absicht (High-Intent Search Queries)
-
-- *"dateimanager windows alternative open source"*
-- *"pyside6 datei-explorer qt6"*
-- *"duplikatfinder lokal agpl"*
-- *"sqlite fts5 volltextsuche desktop"*
-- *"ordner synchronisieren offline python"*
-- *"datenschutz dateimanager zero egress"*
-- *"pdf und markdown vorschau desktop"*
-- *"mehrtab dateibrowser windows 11"*
-- *"lokaler dateimanager ohne telemetrie"*
-- *"batch umbenennen dateien vergleichen desktop"*
-
 ---
 
 <a id="sec-04"></a>
@@ -226,20 +208,20 @@ ExplorerPro trennt Benutzeroberflächen-Präsentation, Anwendungs-Lebenszyklusko
 <a id="4-vergleichsmatrix-gegenueber-alternativen"></a>
 <a id="vergleichsmatrix-gegenueber-alternativen"></a>
 <a id="vergleichsmatrix"></a>
-## 4. Vergleichsmatrix gegenüber Alternativen
+## 4. Eigenschaften im Überblick
 
-| Technische Dimension / Invariante | ExplorerPro (`file-bricks`) | Windows Datei-Explorer | Total Commander | Directory Opus | OneCommander | Cloud SaaS Viewer |
-|---|---|---|---|---|---|---|
-| **INV-LOCAL-01 Local-First & Zero Egress** | **100% Lokal & Offline** | Telemetrie aktiv | 100% Lokal | 100% Lokal | Telemetrie / Update | Cloud-Abhängigkeit |
-| **INV-SEC-02 RunAsInvoker Non-Elevation** | **Strikt Unprivilegiert** | Shell-Integration | Unprivilegiert / Admin | Admin-Optionen | Unprivilegiert | Browser-Sandbox |
-| **INV-SAFE-03 Schutz vor Zerstörung & Papierkorb** | **Papierkorb + Bestätigung** | Papierkorb | Direkte Löschabfrage | Eigene Löschung | Papierkorb | Cloud-Soft-Delete |
-| **INV-PASTE-04 Kollisionsfreies Auto-Suffix** | **Automatisches `_copy` Suffix** | Überschreib-Abfrage | Überschreib-Abfrage | Überschreib-Abfrage | Überschreib-Abfrage | Server-Revision |
-| **INV-INDEX-05 Subsekundäre SQLite FTS5** | **Eingebettetes FTS5 (WAL)** | Träge Windows-Suche | Plugin / Extern | Such-Plugin | Everything-Index | Server-Vektorsuche |
-| **INV-HASH-06 2-Phasen Duplikatanalyse** | **Größe + MD5/SHA-256 Hash** | Keine (Drittanbieter) | Basis-Vergleich | Integrierter Finder | Externes Tool | Keine |
-| **INV-PRIV-07 Proaktiver Privacy-Wächter** | **Echtzeit-Regex & Blacklist**| Keine | Keine | Keine | Keine | Keine |
-| **INV-I18N-08 Universelle 6-Sprachen-Parität** | **DE, EN, ES, ZH, JA, RU** | An OS gebunden | Viele Sprachen | Mehrsprachig | Mehrsprachig | Eingeschränkt / Web |
-| **INV-EXP-09 Redigierter Workspace-Export** | **`explorerpro-workspace-v1`** | Keine | Registry / INI | Konfig-Archiv | Konfig-Datei | Cloud-Konto-Sync |
-| **INV-SLA-10 Open-Source-Governance & SLA** | **AGPL-3.0, 48h Reaktions-SLA**| Proprietär Kommerziell | Shareware (Kauf) | Kommerziell ($) | Freeware / Pro ($) | Proprietäre SaaS ($) |
+| Technische Dimension / Invariante | ExplorerPro (`file-bricks`) |
+|---|---|
+| **INV-LOCAL-01 Local-First & Zero Egress** | **100% Lokal & Offline** |
+| **INV-SEC-02 RunAsInvoker Non-Elevation** | **Strikt Unprivilegiert** |
+| **INV-SAFE-03 Schutz vor Zerstörung & Papierkorb** | **Papierkorb + Bestätigung** |
+| **INV-PASTE-04 Kollisionsfreies Auto-Suffix** | **Automatisches `_copy` Suffix** |
+| **INV-INDEX-05 Subsekundäre SQLite FTS5** | **Eingebettetes FTS5 (WAL)** |
+| **INV-HASH-06 2-Phasen Duplikatanalyse** | **Größe + MD5/SHA-256 Hash** |
+| **INV-PRIV-07 Proaktiver Privacy-Wächter** | **Echtzeit-Regex & Blacklist**|
+| **INV-I18N-08 Universelle 6-Sprachen-Parität** | **DE, EN, ES, ZH, JA, RU** |
+| **INV-EXP-09 Redigierter Workspace-Export** | **`explorerpro-workspace-v1`** |
+| **INV-SLA-10 Open-Source-Governance & SLA** | **AGPL-3.0, 48h Reaktions-SLA**|
 
 ---
 

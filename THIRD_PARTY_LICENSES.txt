@@ -169,7 +169,7 @@ INV-HASH-06   | Byte-Exact 2-Stage Duplicate Detection | Size-bucket grouping + 
 INV-PRIV-07   | Real-Time Privacy & Secret Watchdog    | Regex scanner detects keys, tokens, certs | VERIFIED
 INV-I18N-08   | Universal 6-Language Dynamic Parity    | 100% parity across EN, DE, ES, ZH, JA, RU | VERIFIED
 INV-EXP-09    | Sanitized Redacted Workspace Export    | 'explorerpro-workspace-v1' path exclusion | VERIFIED
-INV-SLA-10    | AGPL-3.0 Governance & 48h Response SLA | Strict copyleft & committed 48h response  | VERIFIED
+INV-SLA-10    | AGPL-3.0 Governance & 48h Response SLA | Strict copyleft & targeted 48h response  | VERIFIED
 
 
 5. LICENSE COMPATIBILITY & GOVERNANCE NOTES

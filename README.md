@@ -5,16 +5,11 @@
 **[English](README.md)** | [Deutsch](README_de.md) | [Español](README_es.md) | [Machine-readable context (llms.txt)](llms.txt)
 
 [![CI](https://github.com/file-bricks/ExplorerPro/actions/workflows/ci.yml/badge.svg)](https://github.com/file-bricks/ExplorerPro/actions/workflows/ci.yml)
-[![Tests: 420+ passed](https://img.shields.io/badge/tests-420%2B%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
 [![Level 1 SBOM: Plain Text](https://img.shields.io/badge/Level%201%20SBOM-Plain%20Text-blue.svg)](THIRD_PARTY_LICENSES.txt)
 [![Python 3.10--3.12](https://img.shields.io/badge/python-3.10--3.12-blue.svg)](https://www.python.org/)
 [![Platform: Windows | Linux | macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-informational.svg)](https://github.com/file-bricks/ExplorerPro)
 [![UI: PySide6 (Qt6)](https://img.shields.io/badge/UI-PySide6%20(Qt6)-informational.svg)](src/gui/)
-[![Privacy: 100% Local--First](https://img.shields.io/badge/privacy-100%25%20Local--First-blueviolet.svg)](PRIVACY_POLICY.md)
 [![Security: RunAsInvoker Non--Elevation](https://img.shields.io/badge/security-RunAsInvoker%20Non--Elevation-blue.svg)](SECURITY.md)
-[![Security SLA: 48h SLA / 5d triage](https://img.shields.io/badge/security-48h%20SLA%20%2F%205d%20triage-success.svg)](SECURITY.md)
-[![Third-Party: Audited](https://img.shields.io/badge/third--party-audited-success.svg)](THIRD_PARTY_LICENSES.md)
-[![Marketing: Audited](https://img.shields.io/badge/marketing-audited-blueviolet.svg)](MARKETING-LOG.txt)
 [![Code Style: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL%20v3-blue.svg)](LICENSE)
 [![Attribution: NOTICE](https://img.shields.io/badge/attribution-NOTICE-blue.svg)](NOTICE)
@@ -37,7 +32,7 @@
 1. [Features & Core Capabilities](#1-features)
 2. [System Architecture & Data Flow](#2-architecture)
 3. [Target Personas & Discoverability](#3-target-personas--discoverability)
-4. [Comparative Matrix vs. Alternatives](#4-comparative-matrix-vs-alternatives)
+4. [At a glance](#4-at-a-glance)
 5. [Dual Mermaid Diagrams](#5-dual-mermaid-diagrams)
 6. [Governance & Runtime Invariants](#6-governance--runtime-invariants)
 7. [Multi-Tab Browser & Instant Previews](#7-multi-tab-browser--instant-previews)
@@ -205,42 +200,29 @@ ExplorerPro separates user interface presentation, application lifecycle coordin
   - *Pain Point:* Flaky desktop GUI automation, unverified file overwrites, hardcoded user paths, and lack of standardized machine-readable context.
   - *How ExplorerPro Solves It:* Sanitized workspace profile export (`explorerpro-workspace-v1.json`), automated verification test suites, `llms.txt` integration index, and strict non-elevation security contracts.
 
-### High-Intent Search Queries
-
-- *"python desktop file manager pyside6"*
-- *"local-first multi-tab file explorer windows 11"*
-- *"sqlite fts5 desktop search file manager"*
-- *"privacy-first file manager zero egress"*
-- *"open source duplicate finder agpl"*
-- *"pdf viewer markdown syntax preview file explorer"*
-- *"offline directory sync tool python"*
-- *"accessible desktop file explorer screen reader"*
-- *"batch renamer diff viewer desktop app"*
-- *"windows store msix desktop file manager"*
-
 ---
 
 <a id="sec-04"></a>
-<a id="4-comparative-matrix-vs-alternatives"></a>
+<a id="4-comparative-matrix-vs-alternatives"></a><a id="4-at-a-glance"></a>
 <a id="comparative-matrix-vs-alternatives"></a>
 <a id="comparative-matrix"></a>
 <a id="4-vergleichsmatrix-gegenueber-alternativen"></a>
 <a id="vergleichsmatrix-gegenueber-alternativen"></a>
 <a id="vergleichsmatrix"></a>
-## 4. Comparative Matrix vs. Alternatives
+## 4. At a glance
 
-| Technical Dimension / Invariant | ExplorerPro (`file-bricks`) | Windows File Explorer | Total Commander | Directory Opus | OneCommander | Cloud SaaS Viewers |
-|---|---|---|---|---|---|---|
-| **INV-LOCAL-01 Local-First & Zero Egress** | **100% Local & Offline** | Telemetry Active | 100% Local | 100% Local | Telemetry / Update | Cloud Relay / Telemetry |
-| **INV-SEC-02 RunAsInvoker Non-Elevation** | **Strictly Unprivileged** | OS Shell Integrator | Unprivileged / Admin | Admin Options | Unprivileged | Browser Sandbox |
-| **INV-SAFE-03 Destructive Safety & Recycle** | **Recycle Bin + Modal Guard** | Recycle Bin | Direct Delete Prompt | Custom Delete | Recycle Bin | Soft-Delete Cloud |
-| **INV-PASTE-04 Collision-Free Auto-Suffix** | **Automatic `_copy` Suffix** | Overwrite Prompt | Overwrite Prompt | Overwrite Prompt | Overwrite Prompt | Server Revision |
-| **INV-INDEX-05 Sub-Second SQLite FTS5** | **Embedded FTS5 (WAL Mode)** | Slow Windows Search | Plugin / External | Search Plugin | Everything Index | Server Elastic/Vector |
-| **INV-HASH-06 2-Phase Duplicate Scan** | **Size + MD5/SHA-256 Hashing** | None (Third-party) | Basic Compare | Built-in Duplicate | External Tool | None |
-| **INV-PRIV-07 Proactive Privacy Watchdog** | **Real-Time Regex & Blacklist** | None | None | None | None | None |
-| **INV-I18N-08 Universal 6-Language Parity** | **DE, EN, ES, ZH, JA, RU** | OS Locale Tied | Many Languages | Multi-language | Multi-language | Limited / Web |
-| **INV-EXP-09 Redacted Workspace Export** | **`explorerpro-workspace-v1`** | None | Registry / INI | Config Archive | Config File | Cloud Account Sync |
-| **INV-SLA-10 Open Source Governance & SLA** | **AGPL-3.0, 48h Response SLA** | Proprietary Commercial | Shareware Commercial | Commercial ($) | Freeware / Pro ($) | Proprietary SaaS ($) |
+| Technical Dimension / Invariant | ExplorerPro (`file-bricks`) |
+|---|---|
+| **INV-LOCAL-01 Local-First & Zero Egress** | **100% Local & Offline** |
+| **INV-SEC-02 RunAsInvoker Non-Elevation** | **Strictly Unprivileged** |
+| **INV-SAFE-03 Destructive Safety & Recycle** | **Recycle Bin + Modal Guard** |
+| **INV-PASTE-04 Collision-Free Auto-Suffix** | **Automatic `_copy` Suffix** |
+| **INV-INDEX-05 Sub-Second SQLite FTS5** | **Embedded FTS5 (WAL Mode)** |
+| **INV-HASH-06 2-Phase Duplicate Scan** | **Size + MD5/SHA-256 Hashing** |
+| **INV-PRIV-07 Proactive Privacy Watchdog** | **Real-Time Regex & Blacklist** |
+| **INV-I18N-08 Universal 6-Language Parity** | **DE, EN, ES, ZH, JA, RU** |
+| **INV-EXP-09 Redacted Workspace Export** | **`explorerpro-workspace-v1`** |
+| **INV-SLA-10 Open Source Governance & SLA** | **AGPL-3.0, 48h Response SLA** |
 
 ---
 
@@ -701,7 +683,7 @@ Strategic marketing plans, search queries, and audience personas are tracked in 
 <a id="geschwister-oekosystem"></a>
 ## 18. Security Policy & Sibling Ecosystem
 
-ExplorerPro is part of the **open-bricks** open-source software family and collaborates seamlessly with related desktop tools, file processors, and MCP infrastructure. For vulnerability reporting, consult [SECURITY.md](SECURITY.md) (committed 48-hour response / 5-day triage SLA).
+ExplorerPro is part of the **open-bricks** open-source software family and collaborates seamlessly with related desktop tools, file processors, and MCP infrastructure. For vulnerability reporting, consult [SECURITY.md](SECURITY.md) (targeted 48-hour response / 5-day triage SLA).
 
 ### Sibling Ecosystem Matrix
 
