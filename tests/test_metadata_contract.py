@@ -162,10 +162,7 @@ def test_security_policy():
     assert "## English" in content, "SECURITY.md must have an English section."
     assert "Local-First & Zero-Egress" in content
     assert "Non-Elevation" in content
-    assert "security@file-bricks.org" in content
-    assert "security@ellmos.ai" in content
-    assert "support@lukasgeiger.com" in content
-    assert "lukas@open-bricks.org" in content
+    assert "kontakt@lukas-geiger-ai.de" in content
     assert "https://github.com/file-bricks/ExplorerPro/security/advisories/new" in content
 
 

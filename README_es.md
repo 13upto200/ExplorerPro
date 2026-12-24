@@ -5,16 +5,11 @@
 [English](README.md) | [Deutsch](README_de.md) | **[Español](README_es.md)** | [Contexto legible por máquina (llms.txt)](llms.txt)
 
 [![CI](https://github.com/file-bricks/ExplorerPro/actions/workflows/ci.yml/badge.svg)](https://github.com/file-bricks/ExplorerPro/actions/workflows/ci.yml)
-[![Tests: 420+ passed](https://img.shields.io/badge/tests-420%2B%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
 [![Level 1 SBOM: Plain Text](https://img.shields.io/badge/Level%201%20SBOM-Plain%20Text-blue.svg)](THIRD_PARTY_LICENSES.txt)
 [![Python 3.10--3.12](https://img.shields.io/badge/python-3.10--3.12-blue.svg)](https://www.python.org/)
 [![Platform: Windows | Linux | macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-informational.svg)](https://github.com/file-bricks/ExplorerPro)
 [![UI: PySide6 (Qt6)](https://img.shields.io/badge/UI-PySide6%20(Qt6)-informational.svg)](src/gui/)
-[![Privacy: 100% Local--First](https://img.shields.io/badge/privacy-100%25%20Local--First-blueviolet.svg)](PRIVACY_POLICY.md)
 [![Security: RunAsInvoker Non--Elevation](https://img.shields.io/badge/security-RunAsInvoker%20Non--Elevation-blue.svg)](SECURITY.md)
-[![Security SLA: 48h SLA / 5d triage](https://img.shields.io/badge/security-48h%20SLA%20%2F%205d%20triage-success.svg)](SECURITY.md)
-[![Third-Party: Audited](https://img.shields.io/badge/third--party-audited-success.svg)](THIRD_PARTY_LICENSES.md)
-[![Marketing: Audited](https://img.shields.io/badge/marketing-audited-blueviolet.svg)](MARKETING-LOG.txt)
 [![Code Style: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL%20v3-blue.svg)](LICENSE)
 [![Attribution: NOTICE](https://img.shields.io/badge/attribution-NOTICE-blue.svg)](NOTICE)
@@ -37,7 +32,7 @@
 1. [Funciones y capacidades principales](#1-features)
 2. [Arquitectura del sistema y flujo de datos](#2-architecture)
 3. [Perfiles de usuario y facilidad de descubrimiento](#3-target-personas--discoverability)
-4. [Matriz comparativa frente a alternativas](#4-comparative-matrix-vs-alternatives)
+4. [Características de un vistazo](#4-comparative-matrix-vs-alternatives)
 5. [Dos diagramas Mermaid](#5-dual-mermaid-diagrams)
 6. [Gobernanza e invariantes de ejecución](#6-governance--runtime-invariants)
 7. [Navegación con varias pestañas y vistas previas instantáneas](#7-multi-tab-browser--instant-previews)
@@ -205,19 +200,6 @@ ExplorerPro separa la presentación de la interfaz de usuario, la coordinación 
   - *Problema:* automatización gráfica poco fiable, sobrescrituras de archivos no verificadas, rutas de usuario codificadas y falta de contexto legible por máquina estandarizado.
   - *Cómo lo resuelve ExplorerPro:* exportación de perfiles de espacio de trabajo saneados (`explorerpro-workspace-v1.json`), suites de pruebas de verificación automatizadas, índice de integración `llms.txt` y contratos de seguridad estrictos sin elevación de privilegios.
 
-### Consultas de búsqueda de alta intención
-
-- *"gestor de archivos de escritorio python pyside6"*
-- *"explorador de archivos con varias pestañas local-first windows 11"*
-- *"búsqueda de escritorio sqlite fts5 gestor de archivos"*
-- *"gestor de archivos centrado en la privacidad sin salida de datos"*
-- *"buscador de duplicados de código abierto agpl"*
-- *"visor pdf vista previa markdown sintaxis explorador de archivos"*
-- *"herramienta de sincronización de directorios sin conexión python"*
-- *"explorador de archivos de escritorio accesible lector de pantalla"*
-- *"renombrado por lotes visor de diferencias aplicación de escritorio"*
-- *"gestor de archivos de escritorio msix microsoft store"*
-
 ---
 
 <a id="sec-04"></a>
@@ -227,20 +209,20 @@ ExplorerPro separa la presentación de la interfaz de usuario, la coordinación 
 <a id="4-vergleichsmatrix-gegenueber-alternativen"></a>
 <a id="vergleichsmatrix-gegenueber-alternativen"></a>
 <a id="vergleichsmatrix"></a>
-## 4. Matriz comparativa frente a alternativas
+## 4. Características de un vistazo
 
-| Dimensión técnica / invariante | ExplorerPro (`file-bricks`) | Explorador de archivos de Windows | Total Commander | Directory Opus | OneCommander | Visores SaaS en la nube |
-|---|---|---|---|---|---|---|
-| **INV-LOCAL-01 Local-first y sin salida de datos** | **100 % local y sin conexión** | Telemetría activa | 100 % local | 100 % local | Telemetría / actualizaciones | Retransmisión en la nube / telemetría |
-| **INV-SEC-02 Ejecución RunAsInvoker sin elevación** | **Estrictamente sin privilegios** | Integración con el shell del SO | Sin privilegios / administración | Opciones de administración | Sin privilegios | Entorno aislado del navegador |
-| **INV-SAFE-03 Seguridad ante acciones destructivas y reciclaje** | **Papelera + cuadro de diálogo de confirmación** | Papelera | Aviso de eliminación directa | Eliminación personalizada | Papelera | Eliminación lógica en la nube |
-| **INV-PASTE-04 Sufijo automático sin conflictos** | **Sufijo automático `_copy`** | Aviso de sobrescritura | Aviso de sobrescritura | Aviso de sobrescritura | Aviso de sobrescritura | Revisión en el servidor |
-| **INV-INDEX-05 SQLite FTS5 en menos de un segundo** | **FTS5 integrado (modo WAL)** | Búsqueda lenta de Windows | Complemento / externo | Complemento de búsqueda | Índice Everything | Elastic/Vector en servidor |
-| **INV-HASH-06 Análisis de duplicados en 2 fases** | **Agrupación por tamaño + hash MD5/SHA-256** | Ninguno (terceros) | Comparación básica | Duplicados integrados | Herramienta externa | Ninguno |
-| **INV-PRIV-07 Monitor proactivo de privacidad** | **Expresiones regulares en tiempo real y lista de bloqueo** | Ninguno | Ninguno | Ninguno | Ninguno | Ninguno |
-| **INV-I18N-08 Paridad universal en 6 idiomas** | **DE, EN, ES, ZH, JA, RU** | Vinculado a la configuración regional del SO | Muchos idiomas | Multilingüe | Multilingüe | Limitado / web |
-| **INV-EXP-09 Exportación de espacios de trabajo con datos ocultados** | **`explorerpro-workspace-v1`** | Ninguno | Registro / INI | Archivo de configuración | Archivo de configuración | Sincronización de cuenta en la nube |
-| **INV-SLA-10 Gobernanza de código abierto y SLA** | **AGPL-3.0, respuesta en 48 h** | Comercial propietario | Comercial de prueba | Comercial ($) | Gratuito / Pro ($) | SaaS propietario ($) |
+| Dimensión técnica / invariante | ExplorerPro (`file-bricks`) |
+|---|---|
+| **INV-LOCAL-01 Local-first y sin salida de datos** | **100 % local y sin conexión** |
+| **INV-SEC-02 Ejecución RunAsInvoker sin elevación** | **Estrictamente sin privilegios** |
+| **INV-SAFE-03 Seguridad ante acciones destructivas y reciclaje** | **Papelera + cuadro de diálogo de confirmación** |
+| **INV-PASTE-04 Sufijo automático sin conflictos** | **Sufijo automático `_copy`** |
+| **INV-INDEX-05 SQLite FTS5 en menos de un segundo** | **FTS5 integrado (modo WAL)** |
+| **INV-HASH-06 Análisis de duplicados en 2 fases** | **Agrupación por tamaño + hash MD5/SHA-256** |
+| **INV-PRIV-07 Monitor proactivo de privacidad** | **Expresiones regulares en tiempo real y lista de bloqueo** |
+| **INV-I18N-08 Paridad universal en 6 idiomas** | **DE, EN, ES, ZH, JA, RU** |
+| **INV-EXP-09 Exportación de espacios de trabajo con datos ocultados** | **`explorerpro-workspace-v1`** |
+| **INV-SLA-10 Gobernanza de código abierto y SLA** | **AGPL-3.0, respuesta en 48 h** |
 
 ---
 
@@ -701,7 +683,7 @@ Los planes de marketing estratégico, las consultas de búsqueda y los perfiles 
 <a id="geschwister-oekosystem"></a>
 ## 18. Política de seguridad y ecosistema de proyectos relacionados
 
-ExplorerPro forma parte de la familia de software de código abierto **open-bricks** y colabora sin fricciones con herramientas de escritorio relacionadas, procesadores de archivos e infraestructura MCP. Para informar de vulnerabilidades, consulta [SECURITY.md](SECURITY.md) (SLA comprometido de respuesta en 48 horas y clasificación inicial en 5 días).
+ExplorerPro forma parte de la familia de software de código abierto **open-bricks** y colabora sin fricciones con herramientas de escritorio relacionadas, procesadores de archivos e infraestructura MCP. Para informar de vulnerabilidades, consulta [SECURITY.md](SECURITY.md) (objetivo de respuesta en 48 horas y clasificación inicial en 5 días).
 
 ### Matriz del ecosistema de proyectos relacionados
 
@@ -731,4 +713,4 @@ Este proyecto se ofrece gratuitamente como software de código abierto [§ 521 B
 
 Este proyecto se ofrece gratuitamente como software de código abierto conforme al régimen legal de liberalidad [§ 521 BGB]. La responsabilidad se limita estrictamente al dolo y la negligencia grave. No se garantiza el producto, su mantenimiento ni su idoneidad para un fin concreto. Úsese bajo la propia responsabilidad.
 
-Las consultas y los informes sobre vulnerabilidades de seguridad se atienden con un **SLA de respuesta comprometido de 48 horas** y un plazo de clasificación inicial de 5 días, según lo definido en [SECURITY.md](SECURITY.md).
+Las consultas y los informes sobre vulnerabilidades de seguridad se atienden con el **objetivo de responder en 48 horas** y de realizar una clasificación inicial en 5 días, según lo definido en [SECURITY.md](SECURITY.md).

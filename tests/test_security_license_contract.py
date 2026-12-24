@@ -46,7 +46,7 @@ def test_dependency_vulnerability_floors() -> None:
     assert "altgraph>=0.17.4" in pyproject_text, "pyproject.toml dev dependencies must require altgraph>=0.17.4"
 
     # Check author contact email
-    assert "support@lukasgeiger.com" in pyproject_text, "pyproject.toml must use official support email"
+    assert "kontakt@lukas-geiger-ai.de" in pyproject_text, "pyproject.toml must use official support email"
 
 
 def test_third_party_licenses_complete_and_accurate() -> None:
@@ -145,8 +145,7 @@ def test_security_policy_bilingual_and_sla() -> None:
     assert "## English" in sec_text, "SECURITY.md must contain English section"
 
     # Contact addresses
-    assert "security@file-bricks.org" in sec_text, "SECURITY.md must list security@file-bricks.org"
-    assert "support@lukasgeiger.com" in sec_text, "SECURITY.md must list support@lukasgeiger.com"
+    assert "kontakt@lukas-geiger-ai.de" in sec_text, "SECURITY.md must list kontakt@lukas-geiger-ai.de"
 
     # SLA commitment
     assert "48 Stunden" in sec_text, "SECURITY.md must define 48h SLA in German"
