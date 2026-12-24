@@ -683,7 +683,7 @@ Los planes de marketing estratégico, las consultas de búsqueda y los perfiles 
 <a id="geschwister-oekosystem"></a>
 ## 18. Política de seguridad y ecosistema de proyectos relacionados
 
-ExplorerPro forma parte de la familia de software de código abierto **open-bricks** y colabora sin fricciones con herramientas de escritorio relacionadas, procesadores de archivos e infraestructura MCP. Para informar de vulnerabilidades, consulta [SECURITY.md](SECURITY.md) (SLA comprometido de respuesta en 48 horas y clasificación inicial en 5 días).
+ExplorerPro forma parte de la familia de software de código abierto **open-bricks** y colabora sin fricciones con herramientas de escritorio relacionadas, procesadores de archivos e infraestructura MCP. Para informar de vulnerabilidades, consulta [SECURITY.md](SECURITY.md) (objetivo de respuesta en 48 horas y clasificación inicial en 5 días).
 
 ### Matriz del ecosistema de proyectos relacionados
 
@@ -713,4 +713,4 @@ Este proyecto se ofrece gratuitamente como software de código abierto [§ 521 B
 
 Este proyecto se ofrece gratuitamente como software de código abierto conforme al régimen legal de liberalidad [§ 521 BGB]. La responsabilidad se limita estrictamente al dolo y la negligencia grave. No se garantiza el producto, su mantenimiento ni su idoneidad para un fin concreto. Úsese bajo la propia responsabilidad.
 
-Las consultas y los informes sobre vulnerabilidades de seguridad se atienden con un **SLA de respuesta comprometido de 48 horas** y un plazo de clasificación inicial de 5 días, según lo definido en [SECURITY.md](SECURITY.md).
+Las consultas y los informes sobre vulnerabilidades de seguridad se atienden con el **objetivo de responder en 48 horas** y de realizar una clasificación inicial en 5 días, según lo definido en [SECURITY.md](SECURITY.md).
