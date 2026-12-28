@@ -34,12 +34,15 @@ class ExplorerProApp(MainWindow):
     - SyncPanel (ProSync)
     """
 
-    def __init__(self):
+    _open_windows = []  # sichtbare Fenster, das zuletzt geöffnete am Ende
+
+    def __init__(self, source=None):
+        """source: Fenster, dessen Datenschutz-Monitor und Index mitbenutzt werden."""
         super().__init__()
 
         # Komponenten initialisieren
-        self._init_privacy_monitor()
-        self._init_file_index()
+        self._init_privacy_monitor(source)
+        self._init_file_index(source)
 
         # Einstellungen & Verbindungen
         self._load_settings()
@@ -51,10 +54,20 @@ class ExplorerProApp(MainWindow):
 
         logging.info("ExplorerPro gestartet")
 
-    def _init_privacy_monitor(self):
-        """Initialisiert den Datenschutz-Monitor"""
-        config_dir = Path.home() / ".explorerpro"
-        self.privacy_monitor = PrivacyMonitor(config_dir)
+    def _create_window(self):
+        return ExplorerProApp(source=self)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if self not in ExplorerProApp._open_windows:
+            ExplorerProApp._open_windows.append(self)
+
+    def _init_privacy_monitor(self, source=None):
+        """Initialisiert den Datenschutz-Monitor (einer für alle Fenster)"""
+        if source is not None:
+            self.privacy_monitor = source.privacy_monitor
+        else:
+            self.privacy_monitor = PrivacyMonitor(Path.home() / ".explorerpro")
 
         # Signale verbinden
         self.privacy_monitor.status_changed.connect(
@@ -63,6 +76,10 @@ class ExplorerProApp(MainWindow):
         self.privacy_monitor.warning.connect(self._on_privacy_warning)
         self.privacy_monitor.alert.connect(self._on_privacy_alert)
 
+        if source is not None:
+            self.status_widget.set_privacy_status(self.privacy_monitor.status)
+            return
+
         # Monitor starten (sofern in den Einstellungen nicht deaktiviert)
         if SettingsManager.instance().get("privacy", "enable_clipboard_monitor", True):
             self.privacy_monitor.start()
@@ -70,12 +87,14 @@ class ExplorerProApp(MainWindow):
             self.privacy_monitor.stop()
         logging.info("PrivacyMonitor initialisiert")
 
-    def _init_file_index(self):
-        """Initialisiert die Datei-Indizierung"""
-        config_dir = Path.home() / ".explorerpro"
-        config_dir.mkdir(parents=True, exist_ok=True)
-        db_path = config_dir / "fileindex.db"
-        self.file_index = FileIndex(str(db_path))
+    def _init_file_index(self, source=None):
+        """Initialisiert die Datei-Indizierung (ein Index für alle Fenster)"""
+        if source is not None:
+            self.file_index = source.file_index
+        else:
+            config_dir = Path.home() / ".explorerpro"
+            config_dir.mkdir(parents=True, exist_ok=True)
+            self.file_index = FileIndex(str(config_dir / "fileindex.db"))
 
         # Index an Sidebar und Metadaten-Panel (Tags/Notizen) weitergeben
         self.sidebar.set_file_index(self.file_index)
@@ -177,6 +196,10 @@ class ExplorerProApp(MainWindow):
         """Handler für Datenschutz-Alerts"""
         if alert.status.value != 'red':
             return
+        # Alle Fenster hören denselben Monitor: nur das aktive (sonst das neueste) meldet.
+        windows = ExplorerProApp._open_windows
+        if windows and self is not next((w for w in windows if w.isActiveWindow()), windows[-1]):
+            return
         if not SettingsManager.instance().get("privacy", "show_notifications", True):
             return
         box = QMessageBox(self)
@@ -258,8 +281,12 @@ class ExplorerProApp(MainWindow):
 
     def closeEvent(self, event):
         """Einstellungen beim Schließen speichern"""
-        # Privacy Monitor stoppen
-        self.privacy_monitor.stop()
+        # Privacy Monitor erst mit dem letzten Fenster stoppen, das ihn benutzt
+        windows = ExplorerProApp._open_windows
+        if self in windows:
+            windows.remove(self)
+        if not any(w.privacy_monitor is self.privacy_monitor for w in windows):
+            self.privacy_monitor.stop()
 
         # IndexWorker stoppen (override run(), kein exec() → cancel() statt quit())
         if hasattr(self, "index_worker") and self.index_worker and self.index_worker.isRunning():
