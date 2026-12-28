@@ -5,6 +5,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed: Beenden während einer Synchronisierung, Archivdialog nach dem Schließen (2026-12-28)
+- Wurde das Programm während einer Synchronisierung geschlossen, stürzte es ab. Jetzt wird die laufende Datei noch fertig kopiert, danach endet das Programm. Die übrigen Dateien folgen beim nächsten Abgleich (`src/core/worker_shutdown.py`).
+- Archivdialoge, die während der Arbeit geschlossen und wieder angezeigt werden, sind wieder bedienbar und zeigen das Ergebnis statt „Entpacken wird gestartet...“.
+
 ### Fixed: „Neues Fenster“ ist bedienbar (2026-12-28)
 - **Neues Fenster (Strg+N)** war eine nicht verdrahtete Basisklasse: „Zurück“, Adresszeile, Seitenleiste und Vorschau reagierten nicht. Es entsteht jetzt ein vollständiges Fenster (`src/app.py`, `src/gui/main_window.py`).
 - Alle Fenster teilen sich einen Datenschutz-Monitor und einen Dateiindex. Der Monitor läuft, bis das letzte Fenster geschlossen ist, und eine Warnung erscheint nur in einem Fenster. Ein geschlossenes Fenster prüft keine weiteren Laufwerke (Ticket `T-20261228-501989416`).

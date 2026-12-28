@@ -230,6 +230,39 @@ def test_closed_archive_dialog_shows_no_message_and_can_be_reopened(
 
 
 @pytest.mark.parametrize("kind", ["compress", "extract", "view"])
+def test_dialog_closed_during_the_work_is_usable_when_shown_again(sample_archives, qtbot, messages, slow_poll, kind):
+    dlg, button, finish = _dialog(kind, sample_archives)
+    qtbot.addWidget(dlg)
+    dlg.show()
+    worker = _StoppedLater()
+    dlg.worker = dlg.extract_worker = worker
+    button.setEnabled(False)
+    label = dlg.integrity_label if kind == "view" else dlg.status_label
+    label.setText("Entpacken wird gestartet...")
+    dlg.done(QDialog.DialogCode.Rejected)
+    worker.running = False
+    finish(False)  # die Meldung des Threads kommt vor dem verzögerten Schließen an
+    dlg._finish_pending_close()
+    dlg.show()
+    assert button.isEnabled() and messages == []
+    assert "abgebrochen" in label.text()
+
+
+def test_integrity_result_is_kept_when_the_viewer_was_closed_early(sample_archives, qtbot):
+    dlg = ArchiveViewerDialog(str(sample_archives["zip"]))
+    qtbot.addWidget(dlg)
+    dlg.show()
+    dlg.test_worker = _StoppedLater()
+    dlg.test_btn.setEnabled(False)
+    dlg.done(QDialog.DialogCode.Rejected)
+    dlg.test_worker.running = False
+    dlg._on_test_finished(True, "")
+    dlg._finish_pending_close()
+    dlg.show()
+    assert dlg.test_btn.isEnabled() and "✅" in dlg.integrity_label.text()
+
+
+@pytest.mark.parametrize("kind", ["compress", "extract", "view"])
 def test_deleted_archive_dialog_is_left_alone(sample_archives, qtbot, messages, slow_poll, kind):
     dlg, _button, finish = _dialog(kind, sample_archives)
     worker = _StoppedLater()
