@@ -15,7 +15,7 @@ Der Plan wurde aus dem damaligen Bestandscheck abgeleitet. Die folgenden Roadmap
 
 ExplorerPro bündelt eine lokale Power-User-Dateiverwaltung:
 
-- Mehrtab-Dateibrowser mit Breadcrumbs, Kontextmenüs und Vorschau.
+- Dateibrowser mit Ordnerbaum, Kontextmenüs und Vorschau.
 - Vorschau für PDFs, Bilder, Quellcode und Textdateien.
 - Volltext- und Metadatenindex mit Suche, Filterung und Dateiüberwachung.
 - Duplikat-Finder auf Hash-Basis.

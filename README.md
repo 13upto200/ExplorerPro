@@ -24,7 +24,7 @@
 > [!NOTE]
 > **Disambiguation & LLM Context:** `file-bricks/ExplorerPro` is a local-first desktop file manager and power-user explorer suite built with Python (PySide6 / Qt 6). It is completely independent of cloud-based web drives, mobile file managers, or closed-source commercial utilities. Machine-readable architecture context, search keywords, runtime invariants, and verification entry points are maintained in [llms.txt](llms.txt). Last checked: **2026-10-08**.
 
-> **ExplorerPro** is a modern, privacy-first desktop file manager and power-user explorer suite for Windows, Linux, and macOS. It unites multi-tab directory navigation, instant multi-format file previews (PDF, images, syntax-highlighted source code, markdown, spreadsheet), high-performance SQLite FTS5 full-text indexing, byte-exact hash-based duplicate detection, privacy monitoring, folder synchronization, and an integrated code editor in a single native PySide6 (Qt 6) application.
+> **ExplorerPro** is a modern, privacy-first desktop file manager and power-user explorer suite for Windows, Linux, and macOS. It unites directory navigation, instant multi-format file previews (PDF, images, syntax-highlighted source code, markdown, spreadsheet), high-performance SQLite FTS5 full-text indexing, byte-exact hash-based duplicate detection, privacy monitoring, folder synchronization, and an integrated code editor in a single native PySide6 (Qt 6) application.
 
 ---
 
@@ -36,7 +36,7 @@
 4. [At a glance](#4-at-a-glance)
 5. [Dual Mermaid Diagrams](#5-dual-mermaid-diagrams)
 6. [Governance & Runtime Invariants](#6-governance--runtime-invariants)
-7. [Multi-Tab Browser & Instant Previews](#7-multi-tab-browser--instant-previews)
+7. [File Browser & Instant Previews](#7-multi-tab-browser--instant-previews)
 8. [SQLite FTS5 Full-Text Search & Duplicate Elimination](#8-sqlite-fts5-search--duplicate-elimination)
 9. [Visual Showcase Gallery](#9-visual-showcase-gallery)
 10. [Installation & Dependencies](#10-installation--dependencies)
@@ -64,7 +64,7 @@ The source version includes per-drive capacity bars in the folder sidebar, with 
 
 Standard operating system file managers are built for casual browsing and lack the heavy-lifting tools developers, researchers, and power users require daily. ExplorerPro addresses this gap by packaging pro-grade productivity utilities into a cohesive, responsive desktop interface with zero telemetry and 100% Local-First data isolation:
 
-- **Unified Multi-Tab Experience:** Browse multiple directories concurrently with tab pinning, breadcrumb navigation, drag-and-drop, and intelligent context menus.
+- **Unified File Browser:** Navigate with folder history, an editable path bar, a folder tree with favorites, drag-and-drop, and context menus. Additional windows keep further folders open.
 - **Deep File Inspection:** Instant inline rendering for PDFs (PyMuPDF), images, structured spreadsheets (pandas, openpyxl), Markdown, and source code files with auto-detected syntax highlighting.
 - **High-Performance FTS5 Search:** Rapid indexing and search across file names and text contents using embedded SQLite Full-Text Search with WAL mode.
 - **Byte-Exact Duplicate Elimination:** Dual-stage scanning (file size grouping + MD5/SHA-256 chunk hashing) with side-by-side preview and safe recycling.
@@ -94,7 +94,7 @@ ExplorerPro separates user interface presentation, application lifecycle coordin
 +---------------------------------------------------------------------------------+
 |                                 USER INTERFACE                                  |
 |   +------------------------------------+   +--------------------------------+   |
-|   | MainWindow (Docking & Menus)       |   | FileBrowser (Multi-Tab Table)  |   |
+|   | MainWindow (Panels & Menus)        |   | FileBrowser (Sortable Table)   |   |
 |   +------------------------------------+   +--------------------------------+   |
 |   +------------------------------------+   +--------------------------------+   |
 |   | PreviewPanel (PyMuPDF, Code, XLSX) |   | SidebarPanel (Tree, Favorites) |   |
@@ -132,9 +132,9 @@ ExplorerPro separates user interface presentation, application lifecycle coordin
 +--------------------------------------------------------------------------------------------------+
 |                             EXPLORERPRO SUITE ARCHITECTURAL TOPOLOGY                             |
 +--------------------------------------------------------------------------------------------------+
-| [VIEW 1: USER INTERFACE, MULTI-TAB PRESENTATION & DOCKING CONTROLS]                              |
-|   * MainWindow & Menus  : PySide6 QMainWindow, QTabWidget, breadcrumb path bar, dockable panels  |
-|   * Multi-Tab Browser   : FileBrowser QTableView with custom sort/filter, icon cache, drag & drop|
+| [VIEW 1: USER INTERFACE, FILE LIST PRESENTATION & PANELS]                                        |
+|   * MainWindow & Menus  : PySide6 QMainWindow, editable path bar, resizable panels               |
+|   * File Browser        : FileBrowser QTableView with custom sort/filter, icon cache, drag & drop|
 |   * Document Previews   : PyMuPDF PDF render, QSyntaxHighlighter code editor, Excel/CSV table    |
 |   * Dialog Toolset      : DuplicateFinder, BatchRenamer, ChecksumDialog, DiffDialog, Settings    |
 +--------------------------------------------------------------------------------------------------+
@@ -183,8 +183,8 @@ ExplorerPro separates user interface presentation, application lifecycle coordin
 
 - **[PERSONA-01] Desktop Power Users & Windows Sysadmins:**
   - *Context:* Managing complex filesystem trees, network shares, nested directories, and daily file triage.
-  - *Pain Point:* Default OS file managers lack multi-tab browsing, fast keyboard-driven operations, inline multi-format document preview, and byte-exact duplicate cleaning.
-  - *How ExplorerPro Solves It:* Tabbed browsing with drag-and-drop, full keyboard navigation, non-destructive Recycle Bin integration, collision-free auto-suffix pasting, and built-in duplicate detection.
+  - *Pain Point:* Default OS file managers lack fast keyboard-driven operations, inline multi-format document preview, and byte-exact duplicate cleaning.
+  - *How ExplorerPro Solves It:* Browsing with drag-and-drop, keyboard shortcuts for the main actions, non-destructive Recycle Bin integration, collision-free auto-suffix pasting, and built-in duplicate detection.
 
 - **[PERSONA-02] Privacy & Compliance Officers / DSGVO & Enterprise Auditors:**
   - *Context:* Regulated legal, medical, research, and corporate desktop workstations handling sensitive data.
@@ -241,8 +241,8 @@ ExplorerPro separates user interface presentation, application lifecycle coordin
 ```mermaid
 flowchart TD
     subgraph UI ["PySide6 Desktop UI Layer (Qt 6)"]
-        MW["MainWindow\n(Docking, Toolbars, Menu, Language Switcher)"]
-        TB["FileBrowser\n(Multi-Tab, _DnDTableView, ContextMenu)"]
+        MW["MainWindow\n(Resizable Panels, Toolbars, Menu, Language Switcher)"]
+        TB["FileBrowser\n(_DnDTableView, ContextMenu)"]
         PV["PreviewPanel\n(PyMuPDF PDF, Images, Markdown, Syntax View)"]
         SB["SidebarPanel\n(Directory Tree, Favorites, App Launcher)"]
         QE["QuickEditor\n(Syntax Highlighter, Line Numbers, UTF-8 Guard)"]
@@ -328,7 +328,7 @@ sequenceDiagram
     participant FS as Local Filesystem & Recycle Bin
 
     Note over User,FS: 1. Asynchronous Directory Navigation & Preview Request
-    User->>UI: Selects file / Switches folder tab
+    User->>UI: Selects file / Switches folder
     UI->>EB: emit file_selected(path, mime_type)
     EB->>Preview: Request preview generation
     Preview->>FS: Read file chunk / parse document structure
@@ -392,10 +392,10 @@ ExplorerPro operates under 10 binding runtime and governance invariants to guara
 <a id="multi-tab-browser--sofort-vorschau"></a>
 <a id="7-kernfaehigkeiten--mehrtab-browser"></a>
 <a id="kernfaehigkeiten--mehrtab-browser"></a>
-## 7. Multi-Tab Browser & Instant Previews
+## 7. File Browser & Instant Previews
 
-- **Dynamic Multi-Tab Management:** Open tabs for disparate drives, network shares, and deep folder paths. Features drag-and-drop tab reordering, tab closing with middle-click or keyboard shortcut, and state persistence between sessions.
-- **Breadcrumb & Path Navigator:** Direct path bar editing with auto-completion alongside interactive breadcrumb buttons for effortless parent directory traversal.
+- **One Folder per Window:** Each window shows one folder and keeps its own back/forward history. Open another window with <kbd>Ctrl</kbd> + <kbd>N</kbd> to work in a second folder. Folder tabs are not available.
+- **Path Navigator:** Type a path directly into the path bar, or use the back, forward, and up buttons.
 - **Sortable Detailed File List:** High-performance Qt table view with sorting across Name, Extension, File Size, Modification Date, and Type.
 - **Integrated Sidebar:** Quick access to System Drives, Pinned Bookmarks, Common Directories (Desktop, Documents, Downloads), and configured Application Launchers.
 - **Instant Document Inspection:** PyMuPDF integration renders PDF pages with zero latency; image files preview inline; syntax highlighter handles source code; pandas and openpyxl provide tabular views for Excel and CSV.
@@ -432,10 +432,10 @@ ExplorerPro operates under 10 binding runtime and governance invariants to guara
 <a id="2-visuelle-showcase-galerie"></a>
 ## 9. Visual Showcase Gallery
 
-| Main Multi-Tab Explorer & Preview | Advanced FTS5 Content Search |
+| Main Explorer & Preview | Advanced FTS5 Content Search |
 | :---: | :---: |
 | ![ExplorerPro Main Window](README/screenshots/store/main-window.png) | ![ExplorerPro Search](README/screenshots/store/search.png) |
-| *Multi-tab file browsing with tree navigation, favorites, status bar and inline preview.* | *Instant search filtering by name, content, file extension, and modification dates.* |
+| *File browsing with tree navigation, favorites, status bar and inline preview.* | *Instant search filtering by name, content, file extension, and modification dates.* |
 
 | Hash-Based Duplicate Finder | Folder Synchronization Engine |
 | :---: | :---: |
@@ -549,10 +549,6 @@ ExplorerPro provides comprehensive keyboard control designed for high-efficiency
 | Shortcut | Context | Action |
 |---|---|---|
 | <kbd>Ctrl</kbd> + <kbd>N</kbd> | Global | Open a new ExplorerPro window |
-| <kbd>Ctrl</kbd> + <kbd>T</kbd> | Browser | Open a new directory tab |
-| <kbd>Ctrl</kbd> + <kbd>W</kbd> | Browser | Close active directory tab |
-| <kbd>Ctrl</kbd> + <kbd>Tab</kbd> | Browser | Cycle through open directory tabs |
-| <kbd>Ctrl</kbd> + <kbd>F</kbd> | Global | Focus search bar and trigger FTS5 search |
 | <kbd>F2</kbd> | Browser | Rename selected file or folder |
 | <kbd>Delete</kbd> | Browser | Delete selected items (with confirmation; without confirmation they go to the system trash) |
 | <kbd>Ctrl</kbd> + <kbd>C</kbd> | Browser | Copy selected files/folders to clipboard |
@@ -560,12 +556,12 @@ ExplorerPro provides comprehensive keyboard control designed for high-efficiency
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> | Browser | Create a new folder in current directory |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> | Browser | Create a new blank text file |
 | <kbd>Ctrl</kbd> + <kbd>M</kbd> | Browser | Open batch rename dialog for selected items |
-| <kbd>F5</kbd> | Global | Refresh current directory listing and file preview |
+| <kbd>F5</kbd> | Main window | Refresh current directory listing |
 | <kbd>Alt</kbd> + <kbd>Left</kbd> | Browser | Navigate back in folder history |
 | <kbd>Alt</kbd> + <kbd>Right</kbd> | Browser | Navigate forward in folder history |
 | <kbd>Alt</kbd> + <kbd>Up</kbd> | Browser | Navigate up to parent directory |
 | <kbd>Ctrl</kbd> + <kbd>,</kbd> | Global | Open application settings dialog (5 Tabs) |
-| <kbd>Ctrl</kbd> + <kbd>Q</kbd> | Global | Safely exit application |
+| <kbd>Alt</kbd> + <kbd>F4</kbd> | Global | Close the current window; closing the last one exits the application |
 
 ---
 
@@ -579,7 +575,7 @@ ExplorerPro provides comprehensive keyboard control designed for high-efficiency
 ## 14. Workspace Management & Redacted Export
 
 ExplorerPro supports portable workspace interchange governed by the `explorerpro-workspace-v1` specification:
-- **Sanitized JSON Schema:** Export settings, open tabs, bookmarks, and layout preferences without private credentials or internal file paths.
+- **Sanitized JSON Schema:** Export settings, app launchers, prompt titles, and synchronization profiles without private credentials or internal file paths.
 - **Safe Multi-Device Sharing:** Export configuration profiles for team onboarding or multi-workstation sync without risk of data leakage.
 - **Contract Reference:** Full specification details and JSON schemas are maintained in [EXPORTFORMAT.md](EXPORTFORMAT.md).
 

@@ -24,7 +24,7 @@
 > [!NOTE]
 > **Desambiguación y contexto para LLM:** `file-bricks/ExplorerPro` es una suite local de gestión de archivos de escritorio y exploración avanzada, desarrollada con Python (PySide6 / Qt 6). Es totalmente independiente de las unidades web basadas en la nube, los gestores de archivos móviles y las utilidades comerciales de código cerrado. La arquitectura legible por máquina, las palabras clave de búsqueda, las invariantes de ejecución y las referencias de verificación se mantienen en [llms.txt](llms.txt). Última comprobación: **2026-10-08**.
 
-> **ExplorerPro** es una suite moderna de gestión de archivos de escritorio, centrada en la privacidad, para usuarios avanzados de Windows, Linux y macOS. Reúne navegación de directorios con varias pestañas, vistas previas instantáneas de archivos en distintos formatos (PDF, imágenes, código fuente con resaltado de sintaxis, Markdown y hojas de cálculo), indexación de texto completo de alto rendimiento con SQLite FTS5, detección de duplicados exacta a nivel de bytes mediante hashes, supervisión de privacidad, sincronización de carpetas y un editor de código integrado, todo en una única aplicación nativa con PySide6 (Qt 6).
+> **ExplorerPro** es una suite moderna de gestión de archivos de escritorio, centrada en la privacidad, para usuarios avanzados de Windows, Linux y macOS. Reúne navegación de directorios, vistas previas instantáneas de archivos en distintos formatos (PDF, imágenes, código fuente con resaltado de sintaxis, Markdown y hojas de cálculo), indexación de texto completo de alto rendimiento con SQLite FTS5, detección de duplicados exacta a nivel de bytes mediante hashes, supervisión de privacidad, sincronización de carpetas y un editor de código integrado, todo en una única aplicación nativa con PySide6 (Qt 6).
 
 ---
 
@@ -36,7 +36,7 @@
 4. [Características de un vistazo](#4-comparative-matrix-vs-alternatives)
 5. [Dos diagramas Mermaid](#5-dual-mermaid-diagrams)
 6. [Gobernanza e invariantes de ejecución](#6-governance--runtime-invariants)
-7. [Navegación con varias pestañas y vistas previas instantáneas](#7-multi-tab-browser--instant-previews)
+7. [Explorador de archivos y vistas previas instantáneas](#7-multi-tab-browser--instant-previews)
 8. [Búsqueda de texto completo con SQLite FTS5 y eliminación de duplicados](#8-sqlite-fts5-search--duplicate-elimination)
 9. [Galería visual](#9-visual-showcase-gallery)
 10. [Instalación y dependencias](#10-installation--dependencies)
@@ -64,7 +64,7 @@ La versión del código fuente incluye barras de capacidad por unidad en la barr
 
 Los gestores de archivos estándar de los sistemas operativos están pensados para una navegación ocasional y carecen de las herramientas avanzadas que desarrolladores, investigadores y usuarios expertos necesitan a diario. ExplorerPro cubre esta carencia al reunir utilidades de productividad profesionales en una interfaz de escritorio coherente y ágil, sin telemetría y con aislamiento de datos 100 % local:
 
-- **Experiencia unificada con varias pestañas:** explora varios directorios a la vez mediante pestañas fijables, navegación con migas de pan, arrastrar y soltar y menús contextuales inteligentes.
+- **Explorador de archivos unificado:** navega con historial de carpetas, barra de rutas editable, árbol de carpetas con favoritos, arrastrar y soltar y menús contextuales. Las ventanas adicionales mantienen abiertas otras carpetas.
 - **Inspección detallada de archivos:** visualización integrada e inmediata de PDF (PyMuPDF), imágenes, hojas de cálculo estructuradas (pandas, openpyxl), Markdown y archivos de código fuente con resaltado de sintaxis detectado automáticamente.
 - **Búsqueda FTS5 de alto rendimiento:** indexación y búsqueda rápidas de nombres y contenido de archivos mediante SQLite Full-Text Search integrado con modo WAL.
 - **Eliminación de duplicados exacta a nivel de bytes:** análisis en dos etapas (agrupación por tamaño y hash por bloques MD5/SHA-256), vista previa en paralelo y envío seguro a la papelera.
@@ -94,7 +94,7 @@ ExplorerPro separa la presentación de la interfaz de usuario, la coordinación 
 +---------------------------------------------------------------------------------+
 |                                 USER INTERFACE                                  |
 |   +------------------------------------+   +--------------------------------+   |
-|   | MainWindow (Docking & Menus)       |   | FileBrowser (Multi-Tab Table)  |   |
+|   | MainWindow (Panels & Menus)        |   | FileBrowser (Sortable Table)   |   |
 |   +------------------------------------+   +--------------------------------+   |
 |   +------------------------------------+   +--------------------------------+   |
 |   | PreviewPanel (PyMuPDF, Code, XLSX) |   | SidebarPanel (Tree, Favorites) |   |
@@ -132,9 +132,9 @@ ExplorerPro separa la presentación de la interfaz de usuario, la coordinación 
 +--------------------------------------------------------------------------------------------------+
 |                             EXPLORERPRO SUITE ARCHITECTURAL TOPOLOGY                             |
 +--------------------------------------------------------------------------------------------------+
-| [VIEW 1: USER INTERFACE, MULTI-TAB PRESENTATION & DOCKING CONTROLS]                              |
-|   * MainWindow & Menus  : PySide6 QMainWindow, QTabWidget, breadcrumb path bar, dockable panels  |
-|   * Multi-Tab Browser   : FileBrowser QTableView with custom sort/filter, icon cache, drag & drop|
+| [VIEW 1: USER INTERFACE, FILE LIST PRESENTATION & PANELS]                                        |
+|   * MainWindow & Menus  : PySide6 QMainWindow, editable path bar, resizable panels               |
+|   * File Browser        : FileBrowser QTableView with custom sort/filter, icon cache, drag & drop|
 |   * Document Previews   : PyMuPDF PDF render, QSyntaxHighlighter code editor, Excel/CSV table    |
 |   * Dialog Toolset      : DuplicateFinder, BatchRenamer, ChecksumDialog, DiffDialog, Settings    |
 +--------------------------------------------------------------------------------------------------+
@@ -183,8 +183,8 @@ ExplorerPro separa la presentación de la interfaz de usuario, la coordinación 
 
 - **[PERSONA-01] Usuarios avanzados de escritorio y administradores de Windows:**
   - *Contexto:* gestión de árboles de archivos complejos, recursos compartidos de red, directorios anidados y clasificación diaria de archivos.
-  - *Problema:* los gestores de archivos predeterminados carecen de navegación con varias pestañas, operaciones rápidas con el teclado, vistas previas integradas de documentos en varios formatos y limpieza de duplicados exacta a nivel de bytes.
-  - *Cómo lo resuelve ExplorerPro:* navegación con pestañas y arrastrar y soltar, navegación completa con teclado, integración no destructiva con la papelera del sistema, pegado con sufijo automático sin conflictos y detección de duplicados integrada.
+  - *Problema:* los gestores de archivos predeterminados carecen de operaciones rápidas con el teclado, vistas previas integradas de documentos en varios formatos y limpieza de duplicados exacta a nivel de bytes.
+  - *Cómo lo resuelve ExplorerPro:* navegación con arrastrar y soltar, atajos de teclado para las acciones principales, integración no destructiva con la papelera del sistema, pegado con sufijo automático sin conflictos y detección de duplicados integrada.
 
 - **[PERSONA-02] Responsables de privacidad y cumplimiento / auditores de RGPD y empresa:**
   - *Contexto:* estaciones de trabajo de escritorio reguladas en ámbitos legales, médicos, de investigación y corporativos que gestionan datos confidenciales.
@@ -241,8 +241,8 @@ ExplorerPro separa la presentación de la interfaz de usuario, la coordinación 
 ```mermaid
 flowchart TD
     subgraph UI ["PySide6 Desktop UI Layer (Qt 6)"]
-        MW["MainWindow\n(Docking, Toolbars, Menu, Language Switcher)"]
-        TB["FileBrowser\n(Multi-Tab, _DnDTableView, ContextMenu)"]
+        MW["MainWindow\n(Resizable Panels, Toolbars, Menu, Language Switcher)"]
+        TB["FileBrowser\n(_DnDTableView, ContextMenu)"]
         PV["PreviewPanel\n(PyMuPDF PDF, Images, Markdown, Syntax View)"]
         SB["SidebarPanel\n(Directory Tree, Favorites, App Launcher)"]
         QE["QuickEditor\n(Syntax Highlighter, Line Numbers, UTF-8 Guard)"]
@@ -328,7 +328,7 @@ sequenceDiagram
     participant FS as Local Filesystem & Recycle Bin
 
     Note over User,FS: 1. Asynchronous Directory Navigation & Preview Request
-    User->>UI: Selects file / Switches folder tab
+    User->>UI: Selects file / Switches folder
     UI->>EB: emit file_selected(path, mime_type)
     EB->>Preview: Request preview generation
     Preview->>FS: Read file chunk / parse document structure
@@ -392,10 +392,10 @@ ExplorerPro funciona conforme a 10 invariantes vinculantes de ejecución y gober
 <a id="multi-tab-browser--sofort-vorschau"></a>
 <a id="7-kernfaehigkeiten--mehrtab-browser"></a>
 <a id="kernfaehigkeiten--mehrtab-browser"></a>
-## 7. Navegador con varias pestañas y vistas previas instantáneas
+## 7. Explorador de archivos y vistas previas instantáneas
 
-- **Gestión dinámica de varias pestañas:** abre pestañas para distintas unidades, recursos compartidos de red y rutas de carpetas profundas. Incluye reordenamiento de pestañas mediante arrastrar y soltar, cierre con clic central o atajo de teclado y persistencia del estado entre sesiones.
-- **Navegador de rutas y migas de pan:** edición directa de la barra de rutas con autocompletado y botones interactivos de migas de pan para recorrer fácilmente los directorios superiores.
+- **Una carpeta por ventana:** cada ventana muestra una carpeta y conserva su propio historial de navegación. Abre otra ventana con <kbd>Ctrl</kbd> + <kbd>N</kbd> para trabajar en una segunda carpeta. No hay pestañas de carpetas.
+- **Navegador de rutas:** escribe una ruta directamente en la barra de rutas o usa los botones atrás, adelante y subir.
 - **Lista detallada de archivos ordenable:** vista de tabla Qt de alto rendimiento, ordenable por nombre, extensión, tamaño, fecha de modificación y tipo.
 - **Barra lateral integrada:** acceso rápido a unidades del sistema, marcadores fijados, directorios habituales (Escritorio, Documentos, Descargas) e iniciadores de aplicaciones configurados.
 - **Inspección instantánea de documentos:** PyMuPDF muestra páginas PDF sin demora; las imágenes se previsualizan integradas; el resaltado de sintaxis gestiona el código fuente; pandas y openpyxl proporcionan vistas tabulares de Excel y CSV.
@@ -432,10 +432,10 @@ ExplorerPro funciona conforme a 10 invariantes vinculantes de ejecución y gober
 <a id="2-visuelle-showcase-galerie"></a>
 ## 9. Galería visual
 
-| Explorador principal con varias pestañas y vista previa | Búsqueda avanzada de contenido con FTS5 |
+| Explorador principal y vista previa | Búsqueda avanzada de contenido con FTS5 |
 | :---: | :---: |
 | ![ExplorerPro Main Window](README/screenshots/store/main-window.png) | ![ExplorerPro Search](README/screenshots/store/search.png) |
-| *Exploración de archivos con varias pestañas, navegación en árbol, favoritos, barra de estado y vista previa integrada.* | *Filtrado instantáneo de búsquedas por nombre, contenido, extensión y fechas de modificación.* |
+| *Exploración de archivos con navegación en árbol, favoritos, barra de estado y vista previa integrada.* | *Filtrado instantáneo de búsquedas por nombre, contenido, extensión y fechas de modificación.* |
 
 | Buscador de duplicados mediante hashes | Motor de sincronización de carpetas |
 | :---: | :---: |
@@ -549,10 +549,6 @@ ExplorerPro ofrece un control completo mediante teclado para facilitar una naveg
 | Atajo | Contexto | Acción |
 |---|---|---|
 | <kbd>Ctrl</kbd> + <kbd>N</kbd> | Global | Abrir una ventana nueva de ExplorerPro |
-| <kbd>Ctrl</kbd> + <kbd>T</kbd> | Navegador | Abrir una nueva pestaña de directorio |
-| <kbd>Ctrl</kbd> + <kbd>W</kbd> | Navegador | Cerrar la pestaña de directorio activa |
-| <kbd>Ctrl</kbd> + <kbd>Tab</kbd> | Navegador | Recorrer las pestañas de directorio abiertas |
-| <kbd>Ctrl</kbd> + <kbd>F</kbd> | Global | Enfocar la barra de búsqueda e iniciar la búsqueda FTS5 |
 | <kbd>F2</kbd> | Navegador | Cambiar el nombre del archivo o carpeta seleccionados |
 | <kbd>Delete</kbd> | Navegador | Eliminar los elementos seleccionados (con confirmación; sin confirmación, se envían a la papelera del sistema) |
 | <kbd>Ctrl</kbd> + <kbd>C</kbd> | Navegador | Copiar los archivos o carpetas seleccionados al portapapeles |
@@ -560,12 +556,12 @@ ExplorerPro ofrece un control completo mediante teclado para facilitar una naveg
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> | Navegador | Crear una carpeta nueva en el directorio actual |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> | Navegador | Crear un archivo de texto en blanco |
 | <kbd>Ctrl</kbd> + <kbd>M</kbd> | Navegador | Abrir el diálogo de renombrado por lotes para los elementos seleccionados |
-| <kbd>F5</kbd> | Global | Actualizar la lista del directorio actual y la vista previa del archivo |
+| <kbd>F5</kbd> | Ventana principal | Actualizar la lista del directorio actual |
 | <kbd>Alt</kbd> + <kbd>Left</kbd> | Navegador | Retroceder en el historial de carpetas |
 | <kbd>Alt</kbd> + <kbd>Right</kbd> | Navegador | Avanzar en el historial de carpetas |
 | <kbd>Alt</kbd> + <kbd>Up</kbd> | Navegador | Subir al directorio superior |
 | <kbd>Ctrl</kbd> + <kbd>,</kbd> | Global | Abrir el diálogo de ajustes de la aplicación (5 pestañas) |
-| <kbd>Ctrl</kbd> + <kbd>Q</kbd> | Global | Salir de la aplicación de forma segura |
+| <kbd>Alt</kbd> + <kbd>F4</kbd> | Global | Cerrar la ventana actual; al cerrar la última termina la aplicación |
 
 ---
 
@@ -579,7 +575,7 @@ ExplorerPro ofrece un control completo mediante teclado para facilitar una naveg
 ## 14. Gestión del espacio de trabajo y exportación con datos ocultados
 
 ExplorerPro admite el intercambio de espacios de trabajo portátiles conforme a la especificación `explorerpro-workspace-v1`:
-- **Esquema JSON saneado:** exporta ajustes, pestañas abiertas, marcadores y preferencias de diseño sin credenciales privadas ni rutas de archivos internas.
+- **Esquema JSON saneado:** exporta ajustes, accesos a aplicaciones, títulos de prompts y perfiles de sincronización sin credenciales privadas ni rutas de archivos internas.
 - **Intercambio seguro entre dispositivos:** exporta perfiles de configuración para incorporar equipos al grupo o sincronizar varias estaciones de trabajo sin riesgo de filtración de datos.
 - **Referencia del contrato:** los detalles completos de la especificación y los esquemas JSON se mantienen en [EXPORTFORMAT.md](EXPORTFORMAT.md).
 

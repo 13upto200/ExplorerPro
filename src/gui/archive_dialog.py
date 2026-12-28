@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import List, Optional
 import zipfile
 
+from shiboken6 import isValid
 from PySide6.QtCore import QEvent, QObject, Qt, QTimer, Signal, Slot
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDialog, QFileDialog,
@@ -167,6 +168,7 @@ class _ThreadAwareDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self._pending_close_result = None
+        self._closed = False  # nach dem Schließen keine Abschluss- oder Fehlermeldung mehr
         self._close_poll_timer = QTimer(self)
         self._close_poll_timer.setInterval(20)
         self._close_poll_timer.timeout.connect(self._finish_pending_close)
@@ -202,6 +204,7 @@ class _ThreadAwareDialog(QDialog):
         if self._pending_close_result is not None:
             result = self._pending_close_result
             self._pending_close_result = None
+        self._closed = True
         super().done(result)
 
     @Slot()
@@ -212,7 +215,13 @@ class _ThreadAwareDialog(QDialog):
         result = self._pending_close_result
         self._pending_close_result = None
         if result is not None:
+            self._closed = True
             super().done(result)
+
+    def showEvent(self, event):
+        if not event.spontaneous():
+            self._closed = False
+        super().showEvent(event)
 
     def closeEvent(self, event):
         if self._running_workers():
@@ -222,6 +231,8 @@ class _ThreadAwareDialog(QDialog):
         super().closeEvent(event)
 
     def _when_worker_stops(self, worker, callback):
+        if not isValid(self):  # mitsamt dem Elternfenster gelöscht
+            return
         if worker is not None and worker.isRunning():
             QTimer.singleShot(
                 20,
@@ -440,6 +451,9 @@ class ArchiveCompressDialog(_ThreadAwareDialog):
 
         if success:
             self.created_archive = dest_path
+        if self._closed:
+            return
+        if success:
             formatted_size = format_bytes(total_bytes)
             QMessageBox.information(
                 self,
@@ -457,7 +471,7 @@ class ArchiveCompressDialog(_ThreadAwareDialog):
 
     @Slot(str)
     def _on_error(self, err_msg: str):
-        if self._pending_close_result is not None:
+        if self._pending_close_result is not None or self._closed:
             return
         QMessageBox.critical(self, t("Fehler beim Komprimieren"), f"{err_msg}")
 
@@ -643,6 +657,8 @@ class ArchiveExtractDialog(_ThreadAwareDialog):
         self.subfolder_cb.setEnabled(True)
         self.overwrite_cb.setEnabled(True)
 
+        if self._closed:
+            return
         if success:
             formatted_size = format_bytes(total_bytes)
             QMessageBox.information(
@@ -661,7 +677,7 @@ class ArchiveExtractDialog(_ThreadAwareDialog):
 
     @Slot(str)
     def _on_error(self, err_msg: str):
-        if self._pending_close_result is not None:
+        if self._pending_close_result is not None or self._closed:
             return
         QMessageBox.critical(self, t("Fehler beim Entpacken"), f"{err_msg}")
 
@@ -936,6 +952,8 @@ class ArchiveViewerDialog(_ThreadAwareDialog):
         self.extract_selected_btn.setEnabled(True)
         self.extract_all_btn.setEnabled(True)
         self.test_btn.setEnabled(True)
+        if self._closed:
+            return
         if success:
             self.integrity_label.setText(t("Erfolgreich entpackt"))
             QMessageBox.information(
@@ -1001,6 +1019,9 @@ class ArchiveExtractProgressDialog(_ThreadAwareDialog):
         if self._pending_close_result is not None:
             self.completed.emit(False)
             return
+        if self._closed:
+            self.completed.emit(success)
+            return
         if success:
             self.completed.emit(True)
             QMessageBox.information(
@@ -1064,7 +1085,7 @@ class ArchiveIntegrityProgressDialog(_ThreadAwareDialog):
         )
 
     def _finish(self, is_valid: bool, message: str):
-        if self._pending_close_result is not None:
+        if self._pending_close_result is not None or self._closed:
             return
         self.progress_bar.setVisible(False)
         self.close_btn.setText(t("Fertig"))

@@ -25,7 +25,7 @@ Der aktuelle Quellcode zeigt in der Ordner-Seitenleiste die Speicherbelegung je 
 > [!NOTE]
 > **Abgrenzung / Disambiguation & LLM-Kontext:** `file-bricks/ExplorerPro` ist eine lokale Open-Source Desktop-Dateimanager- und Power-User-Explorer-Suite auf Basis von Python (PySide6 / Qt 6). Das Projekt ist vollkommen unabhängig von Cloud-Speicher-Weboberflächen, mobilen Dateimanagern oder proprietären Dateiverwaltungsprogrammen. Maschinenlesbarer Architekturkontext, Suchbegriffe, Laufzeitinvarianten und Verifikations-Befehle werden in [llms.txt](llms.txt) gepflegt. Zuletzt geprüft: **2026-10-08**.
 
-> **ExplorerPro** ist ein moderner, datenschutzorientierter Desktop-Dateimanager und Power-User-Explorer für Windows, Linux und macOS. Er vereint Mehrtab-Dateinavigation, sofortige Mehrformat-Dateivorschau (PDF, Bilder, Quellcode mit Syntax-Highlighting, Markdown, Tabellenkalkulation), blitzschnelle SQLite-FTS5-Volltextsuche, Hash-basierte Duplikaterkennung, Datenschutz-Überwachung, Ordnersynchronisation und einen integrierten Quelltext-Editor in einer nativen PySide6-Anwendung (Qt 6).
+> **ExplorerPro** ist ein moderner, datenschutzorientierter Desktop-Dateimanager und Power-User-Explorer für Windows, Linux und macOS. Er vereint Dateinavigation, sofortige Mehrformat-Dateivorschau (PDF, Bilder, Quellcode mit Syntax-Highlighting, Markdown, Tabellenkalkulation), blitzschnelle SQLite-FTS5-Volltextsuche, Hash-basierte Duplikaterkennung, Datenschutz-Überwachung, Ordnersynchronisation und einen integrierten Quelltext-Editor in einer nativen PySide6-Anwendung (Qt 6).
 
 ---
 
@@ -37,7 +37,7 @@ Der aktuelle Quellcode zeigt in der Ordner-Seitenleiste die Speicherbelegung je 
 4. [Eigenschaften im Überblick](#4-vergleichsmatrix-gegenueber-alternativen)
 5. [Duale Mermaid-Diagramme](#5-duale-mermaid-diagramme)
 6. [Governance- & Laufzeit-Invarianten](#6-governance--laufzeit-invarianten)
-7. [Multi-Tab-Browser & Sofort-Vorschau](#7-multi-tab-browser--sofort-vorschau)
+7. [Dateibrowser & Sofort-Vorschau](#7-multi-tab-browser--sofort-vorschau)
 8. [SQLite-FTS5-Volltextsuche & Duplikatbereinigung](#8-sqlite-fts5-suche--duplikatbereinigung)
 9. [Visuelle Showcase-Galerie](#9-visuelle-showcase-galerie)
 10. [Installation & Abhängigkeiten](#10-installation--abhaengigkeiten)
@@ -63,7 +63,7 @@ Der aktuelle Quellcode zeigt in der Ordner-Seitenleiste die Speicherbelegung je 
 
 Standard-Dateimanager des Betriebssystems sind für oberflächliches Browsen gedacht und lassen Werkzeuge vermissen, die Entwickler, Forscher und Power User täglich benötigen. ExplorerPro schließt diese Lücke, indem es professionelle Produktivitätswerkzeuge in einer reaktionsschnellen Desktop-Oberfläche bündelt – mit null Telemetrie und 100% lokaler Local-First-Datenisolation:
 
-- **Einheitliche Mehrtab-Erfahrung:** Paralleles Browsen in mehreren Verzeichnissen mit Tab-Fixierung, Breadcrumbs-Navigation, Drag-and-Drop und intelligenten Kontextmenüs.
+- **Einheitlicher Dateibrowser:** Navigation mit Ordnerverlauf, bearbeitbarer Adresszeile, Ordnerbaum mit Favoriten, Drag-and-Drop und Kontextmenüs. Weitere Fenster halten weitere Ordner offen.
 - **Tiefgehende Datei-Inspektion:** Sofortige Direktanzeige für PDFs (PyMuPDF), Bilder, strukturierte Tabellen (pandas, openpyxl), Markdown und Quellcode-Dateien mit automatischer Syntaxerkennung.
 - **Hochperformante FTS5-Volltextsuche:** Blitzschnelle Indexierung und Suche über Dateinamen und Dateiinhalte mittels eingebetteter SQLite-Volltextsuche mit WAL-Modus.
 - **Exakte Duplikat-Eliminierung:** Zweistufige Analyse (Dateigrößen-Gruppierung + MD5/SHA-256 Block-Hashing) mit Gegenüberstellung und sicherem Recycling.
@@ -93,7 +93,7 @@ ExplorerPro trennt Benutzeroberflächen-Präsentation, Anwendungs-Lebenszyklusko
 +---------------------------------------------------------------------------------+
 |                                 BENUTZEROBERFLÄCHE                              |
 |   +------------------------------------+   +--------------------------------+   |
-|   | MainWindow (Docking & Menüs)       |   | FileBrowser (Mehrtab-Tabelle)  |   |
+|   | MainWindow (Panels & Menüs)        |   | FileBrowser (Dateitabelle)     |   |
 |   +------------------------------------+   +--------------------------------+   |
 |   +------------------------------------+   +--------------------------------+   |
 |   | PreviewPanel (PyMuPDF, Code, XLSX) |   | SidebarPanel (Baum, Favoriten) |   |
@@ -131,9 +131,9 @@ ExplorerPro trennt Benutzeroberflächen-Präsentation, Anwendungs-Lebenszyklusko
 +--------------------------------------------------------------------------------------------------+
 |                             EXPLORERPRO SUITE ARCHITEKTUR-TOPOLOGIE                              |
 +--------------------------------------------------------------------------------------------------+
-| [SICHT 1: BENUTZEROBERFLÄCHE, MULTI-TAB-DARSTELLUNG & DOCKING-STEUERUNG]                         |
-|   * Hauptfenster & Menü : PySide6 QMainWindow, QTabWidget, Breadcrumb-Leiste, andockbare Panels  |
-|   * Multi-Tab-Browser   : FileBrowser QTableView mit Sortierung, Filter, Icon-Cache, Drag & Drop |
+| [SICHT 1: BENUTZEROBERFLÄCHE, DATEILISTE & PANELS]                                               |
+|   * Hauptfenster & Menü : PySide6 QMainWindow, Adresszeile, Panels mit Trennleisten              |
+|   * Dateibrowser        : FileBrowser QTableView mit Sortierung, Filter, Icon-Cache, Drag & Drop |
 |   * Dokumentenvorschau  : PyMuPDF PDF-Render, QSyntaxHighlighter Editor, Excel/CSV Tabellen     |
 |   * Dialog-Werkzeuge    : Duplikatfinder, Mehrfachumbenennung, Prüfsummen, Diff-Viewer, Optionen |
 +--------------------------------------------------------------------------------------------------+
@@ -182,8 +182,8 @@ ExplorerPro trennt Benutzeroberflächen-Präsentation, Anwendungs-Lebenszyklusko
 
 - **[PERSONA-01] Desktop Power Users & Windows Sysadmins:**
   - *Kontext:* Verwaltung komplexer Dateisystem-Bäume, Netzlaufwerke, verschachtelter Ordner und tägliche Dateitriagierung.
-  - *Schmerzpunkt:* Standard-Dateimanager des Betriebssystems bieten kein Mehrtab-Browsing, unzureichende Tastaturbedienung, keine integrierte Mehrformat-Vorschau und keine byte-exakte Duplikatbereinigung.
-  - *Lösung durch ExplorerPro:* Tabbed-Browsing mit Drag-and-Drop, vollständige Tastatursteuerung, nicht-destruktive Papierkorb-Integration, kollisionsfreies Einfügen mit automatischem Suffix und integrierte Duplikaterkennung.
+  - *Schmerzpunkt:* Standard-Dateimanager des Betriebssystems bieten unzureichende Tastaturbedienung, keine integrierte Mehrformat-Vorschau und keine byte-exakte Duplikatbereinigung.
+  - *Lösung durch ExplorerPro:* Dateibrowser mit Drag-and-Drop, Tastenkürzel für die wichtigsten Aktionen, nicht-destruktive Papierkorb-Integration, kollisionsfreies Einfügen mit automatischem Suffix und integrierte Duplikaterkennung.
 
 - **[PERSONA-02] Datenschutz- & Compliance-Beauftragte / DSGVO- & Enterprise-Auditoren:**
   - *Kontext:* Regulierte Umgebungen in Recht, Medizin, Forschung und Unternehmens-Workstations mit vertraulichen Daten.
@@ -240,8 +240,8 @@ ExplorerPro trennt Benutzeroberflächen-Präsentation, Anwendungs-Lebenszyklusko
 ```mermaid
 flowchart TD
     subgraph UI ["PySide6 Desktop UI-Schicht (Qt 6)"]
-        MW["MainWindow\n(Docking, Toolbars, Menü, Sprachumschalter)"]
-        TB["FileBrowser\n(Multi-Tab, _DnDTableView, Kontextmenü)"]
+        MW["MainWindow\n(Panels, Toolbars, Menü, Sprachumschalter)"]
+        TB["FileBrowser\n(_DnDTableView, Kontextmenü)"]
         PV["PreviewPanel\n(PyMuPDF PDF, Bilder, Markdown, Quellcode-View)"]
         SB["SidebarPanel\n(Verzeichnisbaum, Favoriten, App-Starter)"]
         QE["QuickEditor\n(Syntax-Highlighter, Zeilennummern, UTF-8-Schutz)"]
@@ -327,7 +327,7 @@ sequenceDiagram
     participant FS as Lokales Dateisystem & Papierkorb
 
     Note over User,FS: 1. Asynchrone Navigation & Dateivorschau-Anforderung
-    User->>UI: Datei auswählen / Ordner-Tab wechseln
+    User->>UI: Datei auswählen / Ordner wechseln
     UI->>EB: emit file_selected(path, mime_type)
     EB->>Preview: Vorschau-Generierung anfordern
     Preview->>FS: Dateiblock lesen / Dokumentenstruktur analysieren
@@ -391,10 +391,10 @@ ExplorerPro arbeitet unter 10 verbindlichen Laufzeit- und Governance-Invarianten
 <a id="multi-tab-browser--sofort-vorschau"></a>
 <a id="7-kernfaehigkeiten--mehrtab-browser"></a>
 <a id="kernfaehigkeiten--mehrtab-browser"></a>
-## 7. Multi-Tab-Browser & Sofort-Vorschau
+## 7. Dateibrowser & Sofort-Vorschau
 
-- **Dynamische Mehrtab-Verwaltung:** Öffnen Sie Tabs für unterschiedliche Laufwerke, Netzwerkfreigaben und tiefe Verzeichnispfade. Inklusive Drag-and-Drop-Tab-Umgruppierung, Tab-Schließen per Mittelklick oder Tastenkürzel und Sitzungswiederherstellung.
-- **Breadcrumbs & Pfad-Navigator:** Direkte Pfadzeilenbearbeitung mit automatischer Pfadergänzung neben interaktiven Breadcrumb-Schaltflächen für müheloses Navigieren in übergeordnete Ordner.
+- **Ein Ordner je Fenster:** Jedes Fenster zeigt einen Ordner und hat einen eigenen Verlauf für Zurück und Vor. Für einen zweiten Ordner öffnen Sie mit <kbd>Strg</kbd> + <kbd>N</kbd> ein weiteres Fenster. Ordner-Tabs gibt es nicht.
+- **Pfad-Navigator:** Geben Sie einen Pfad direkt in die Adresszeile ein oder nutzen Sie die Knöpfe Zurück, Vor und Hoch.
 - **Sortierbare Dateiliste:** Performante Qt-Tabellenansicht mit Spaltensortierung nach Name, Endung, Dateigröße, Änderungsdatum und Dateityp.
 - **Integrierte Seitenleiste:** Schnellzugriff auf Systemlaufwerke, angeheftete Lesezeichen, Standardverzeichnisse (Desktop, Dokumente, Downloads) und konfigurierte Anwendungsstarter.
 - **Sofortige Dokumentinspektion:** PyMuPDF rendert PDF-Seiten verzögerungsfrei; Bilddateien werden inline skaliert; Syntax-Highlighter unterstützt Programmier- und Skriptsprachen; pandas und openpyxl bieten Tabellenansichten für Excel und CSV.
@@ -431,10 +431,10 @@ ExplorerPro arbeitet unter 10 verbindlichen Laufzeit- und Governance-Invarianten
 <a id="2-visuelle-showcase-galerie"></a>
 ## 9. Visuelle Showcase-Galerie
 
-| Hauptfenster: Mehrtab-Browser & Vorschau | Erweiterte FTS5-Inhaltssuche |
+| Hauptfenster: Dateibrowser & Vorschau | Erweiterte FTS5-Inhaltssuche |
 | :---: | :---: |
 | ![ExplorerPro Hauptfenster](README/screenshots/store/main-window.png) | ![ExplorerPro Suche](README/screenshots/store/search.png) |
-| *Mehrtab-Dateibrowser mit Verzeichnisbaum, Favoriten, Statusleiste und Direktvorschau.* | *Sofortige Suchfilterung nach Name, Inhalt, Dateiendung und Änderungsdatum.* |
+| *Dateibrowser mit Verzeichnisbaum, Favoriten, Statusleiste und Direktvorschau.* | *Sofortige Suchfilterung nach Name, Inhalt, Dateiendung und Änderungsdatum.* |
 
 | Hash-basierter Duplikatfinder | Ordner-Synchronisationsmodul |
 | :---: | :---: |
@@ -548,10 +548,6 @@ ExplorerPro bietet umfassende Tastatursteuerung für maximale Arbeitseffizienz:
 | Tastenkombination | Kontext | Aktion |
 |---|---|---|
 | <kbd>Strg</kbd> + <kbd>N</kbd> | Global | Neues ExplorerPro-Fenster öffnen |
-| <kbd>Strg</kbd> + <kbd>T</kbd> | Browser | Neuen Ordner-Tab öffnen |
-| <kbd>Strg</kbd> + <kbd>W</kbd> | Browser | Aktiven Ordner-Tab schließen |
-| <kbd>Strg</kbd> + <kbd>Tab</kbd> | Browser | Durch geöffnete Ordner-Tabs wechseln |
-| <kbd>Strg</kbd> + <kbd>F</kbd> | Global | Suchleiste fokussieren und FTS5-Suche starten |
 | <kbd>F2</kbd> | Browser | Ausgewählte Datei oder Ordner umbenennen |
 | <kbd>Entf</kbd> | Browser | Ausgewählte Elemente löschen (mit Bestätigung) |
 | <kbd>Strg</kbd> + <kbd>C</kbd> | Browser | Ausgewählte Dateien/Ordner kopieren |
@@ -559,12 +555,12 @@ ExplorerPro bietet umfassende Tastatursteuerung für maximale Arbeitseffizienz:
 | <kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>N</kbd> | Browser | Neuen Ordner im aktuellen Verzeichnis anlegen |
 | <kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>T</kbd> | Browser | Neue leere Textdatei erstellen |
 | <kbd>Strg</kbd> + <kbd>M</kbd> | Browser | Mehrfach-Umbenennungsdialog für Auswahl öffnen |
-| <kbd>F5</kbd> | Global | Aktuelle Verzeichnisansicht und Vorschau aktualisieren |
+| <kbd>F5</kbd> | Hauptfenster | Aktuelle Verzeichnisansicht aktualisieren |
 | <kbd>Alt</kbd> + <kbd>Links</kbd> | Browser | Im Ordnerverlauf zurückblättern |
 | <kbd>Alt</kbd> + <kbd>Rechts</kbd> | Browser | Im Ordnerverlauf vorwärtsblättern |
 | <kbd>Alt</kbd> + <kbd>Nach oben</kbd> | Browser | In übergeordneten Ordner wechseln |
 | <kbd>Strg</kbd> + <kbd>,</kbd> | Global | Anwendungs-Einstellungen öffnen (5 Tabs) |
-| <kbd>Strg</kbd> + <kbd>Q</kbd> | Global | Anwendung sicher beenden |
+| <kbd>Alt</kbd> + <kbd>F4</kbd> | Global | Aktuelles Fenster schließen; mit dem letzten Fenster endet die Anwendung |
 
 ---
 
@@ -578,7 +574,7 @@ ExplorerPro bietet umfassende Tastatursteuerung für maximale Arbeitseffizienz:
 ## 14. Workspace-Verwaltung & redigierter Export
 
 ExplorerPro unterstützt portablen Arbeitsbereichs-Austausch nach der `explorerpro-workspace-v1`-Spezifikation:
-- **Bereinigtes JSON-Schema:** Exportiert Einstellungen, geöffnete Tabs, Lesezeichen und Layout-Optionen ohne private Passwörter oder vertrauliche Dateipfade.
+- **Bereinigtes JSON-Schema:** Exportiert Einstellungen, App-Starter, Prompt-Titel und Synchronisationsprofile ohne private Passwörter oder vertrauliche Dateipfade.
 - **Sicherer Gerätewechsel:** Teilen von Profilen für Teams oder Multi-Host-Setups ohne Risiko von Datenlecks.
 - **Vertragsreferenz:** Vollständige Schemadefinitionen und Verträge sind in [EXPORTFORMAT.md](EXPORTFORMAT.md) hinterlegt.
 

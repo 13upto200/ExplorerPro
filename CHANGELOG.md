@@ -5,6 +5,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed: „Neues Fenster“ ist bedienbar (2026-12-28)
+- **Neues Fenster (Strg+N)** war eine nicht verdrahtete Basisklasse: „Zurück“, Adresszeile, Seitenleiste und Vorschau reagierten nicht. Es entsteht jetzt ein vollständiges Fenster (`src/app.py`, `src/gui/main_window.py`).
+- Alle Fenster teilen sich einen Datenschutz-Monitor und einen Dateiindex. Der Monitor läuft, bis das letzte Fenster geschlossen ist, und eine Warnung erscheint nur in einem Fenster. Ein geschlossenes Fenster prüft keine weiteren Laufwerke (Ticket `T-20261228-501989416`).
+
 ### Security & Resilience: Archiv-Engine & Archiv-Dialog-Suite (2026-11-18)
 - **Unterordner-Traversal- & Gerätenamen-Schutz (`src/gui/archive_dialog.py`)**: `_get_archive_stem` und `ArchiveExtractDialog` bereinigen Punkt-Traversal-Namen (`..tar.gz`, `...zip`, `.zip`), nachgestellte Punkte/Leerzeichen sowie reservierte Windows-Gerätenamen (`CON`, `NUL`, `COM1..9`, `LPT1..9`) und erzwingen ein echtes Kindverzeichnis unterhalb des gewählten Zielordners.
 - **Erweiterte Zip-Slip-/Tar-Slip- & Symlink-Abwehr (`src/core/archive_service.py`)**: `sanitize_archive_member_path`, `extract_zip_archive` und `extract_tar_archive` blockieren leere/Root-Member, NTFS Alternate Data Streams (`:`), Steuerzeichen, reservierte Windows-Gerätepfade, Symlink-/Junction-Zwischenpfade im Zielbaum sowie Unix-Symlink-/Spezialdatei-Einträge in ZIP-Archiven (`S_IFLNK`).
@@ -33,6 +37,12 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ### Dokumentation
 - Spanische README ergänzt und in der englischen und deutschen Sprachwahl sowie in `llms.txt` verlinkt. Dokumentationssprachen bleiben von den Laufzeitsprachen getrennt.
+
+### Docs: Beschreibung an den Funktionsumfang angepasst (2026-12-28)
+- README (Englisch, Deutsch, Spanisch), `STORE_LISTING.md`, `store_package.json`, `llms.txt`, `SECURITY.md`, `THIRD_PARTY_LICENSES.txt`, `PORTIERUNGSPLAN.md`, `MARKETING-LOG.txt` und `CLAUDE.md` beschrieben Ordner-Tabs, Breadcrumbs, eine automatische Pfadergänzung und die Kürzel Strg+T, Strg+W, Strg+Tab, Strg+Q sowie Strg+F für eine globale Suche. Diese Funktionen gibt es nicht; Strg+F sucht nur im Texteditor. Alt+F4 schließt das aktuelle Fenster, mit dem letzten endet die Anwendung. F5 aktualisiert die Dateiliste, nicht die Vorschau (Ticket `T-20261228-154282470`).
+
+### Fix: Archiv-Dialog meldet nach dem Schließen nichts mehr (2026-12-28)
+- Wer einen Archiv-Dialog während der Arbeit schließt, bekommt danach keine Abschluss- oder Fehlermeldung mehr. Wird das Elternfenster geschlossen, greift der Dialog nicht mehr auf gelöschte Objekte zu. Der zugehörige Test wartet jetzt auf den Abschluss statt auf die Datei; sein vorzeitiges Ende konnte den Testprozess mit einem Speicherfehler beenden (Ticket `T-20261228-875108373`).
 
 ## [1.0.9] - 2026-10-10
 

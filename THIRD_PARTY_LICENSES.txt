@@ -24,7 +24,7 @@ PySide6
 License: LGPL-3.0-only
 SPDX: LGPL-3.0-only
 URL: https://pypi.org/project/PySide6/
-Notice: Official Python Qt6 bindings for GUI, multi-tab table management, file dialogs, docking, and desktop integration (>=6.5.0). Dynamically linked shared libraries; unmodified Qt runtime binaries.
+Notice: Official Python Qt6 bindings for GUI, table management, file dialogs, docking, and desktop integration (>=6.5.0). Dynamically linked shared libraries; unmodified Qt runtime binaries.
 
 shiboken6
 License: LGPL-3.0-only

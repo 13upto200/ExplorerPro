@@ -14,7 +14,7 @@ Primary License: AGPL-3.0-only
 1. EXECUTIVE VALUE PROPOSITION
 --------------------------------------------------------------------------------
 ExplorerPro Suite is a modern, high-performance desktop file manager and power-user
-explorer for Windows, Linux, and macOS. It unites multi-tab directory navigation,
+explorer for Windows, Linux, and macOS. It unites multi-window directory navigation,
 instant multi-format previews (PDF, images, syntax-highlighted code, markdown, XLSX),
 sub-second SQLite FTS5 full-text indexing, byte-exact hash-based duplicate elimination,
 continuous privacy & secret monitoring, folder synchronization, and an integrated
@@ -26,9 +26,9 @@ isolation and zero cloud egress.
 --------------------------------------------------------------------------------
 Persona 1: Desktop Power Users & Sysadmins
 - Context: Manage large directory hierarchies, nested project folders, and archives.
-- Pain Point: Native OS file explorers lack multi-tab workflows, comprehensive keyboard
+- Pain Point: Native OS file explorers lack comprehensive keyboard
   shortcuts, fast multi-format previews, and built-in duplicate detection.
-- Benefit: High-efficiency tabbed navigation, collision-free pasting, keyboard-driven
+- Benefit: Independent windows per folder, collision-free pasting, keyboard-driven
   operations, and fast byte-exact duplicate cleaning with Recycle Bin safety.
 
 Persona 2: Privacy & Compliance Officers / DSGVO & Enterprise Auditors
@@ -67,7 +67,7 @@ English Search Queries:
 - privacy-first file manager zero egress
 - pdf viewer markdown preview file explorer
 - offline directory sync tool python
-- tabbed file manager windows 11
+- multi window file manager windows 11
 - accessible desktop file explorer screen reader
 
 German Search Queries:
@@ -78,7 +78,7 @@ German Search Queries:
 - ordner synchronisieren offline python
 - datenschutz dateimanager zero egress
 - pdf und markdown vorschau desktop
-- mehtab dateibrowser windows 11
+- dateimanager mehrere fenster windows 11
 - lokaler dateimanager ohne telemetrie
 
 
@@ -87,7 +87,7 @@ German Search Queries:
 Feature / Capability          | ExplorerPro   | Windows Explorer | Total Commander | Directory Opus  | Cloud SaaS Viewers
 ------------------------------|---------------|------------------|-----------------|-----------------|-------------------
 Local-First Zero-Egress       | 100% Local    | Telemetry active | 100% Local      | 100% Local      | Cloud dependency
-Multi-Tab Browsing            | Built-in      | Windows 11 only  | Dual-Pane only  | Built-in (Paid) | Browser tabs
+Folder Tabs                   | No (windows)  | Windows 11 only  | Dual-Pane only  | Built-in (Paid) | Browser tabs
 PyMuPDF & Syntax Preview      | Instant       | Basic / Addon    | Lister plugins  | Viewer plugins  | Remote rendering
 SQLite FTS5 Full-Text Search  | Sub-second    | Slow indexer     | Filename only   | Search plugin   | Server-side search
 Hash-Based Duplicate Finder   | 2-Stage Hashing| None             | Basic           | Built-in (Paid) | None

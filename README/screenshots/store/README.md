@@ -20,7 +20,7 @@ PNG-Smoke läuft nur mit nativer Anzeige.
 
 ## Enthaltenes Screenshot-Set
 
-1. `main-window.png` - Hauptfenster mit Dateibrowser, Breadcrumbs und Vorschau
+1. `main-window.png` - Hauptfenster mit Dateibrowser, Ordnerbaum und Vorschau
 2. `search.png` - Suchansicht mit aktiven Ergebnissen
 3. `duplicates.png` - Duplikatsuche mit gefundener Gruppe
 4. `sync.png` - Sync-Ansicht mit vorbereiteten Paaren
