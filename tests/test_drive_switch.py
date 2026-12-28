@@ -229,7 +229,7 @@ def test_stale_failure_of_old_target_keeps_known_local_page(filled, monkeypatch,
     other.mkdir()
     (other / "o.txt").write_text("x")
     filled.navigate_to(str(other))
-    assert pump(lambda: filled.current_path == str(other) and rows(filled) >= 1)
+    assert pump(lambda: not filled.table.isHidden())  # until then the rows are still the old ones
     filled.navigate_to(str(tmp_path))  # both now known
     assert pump(lambda: rows(filled) >= 3)
 
