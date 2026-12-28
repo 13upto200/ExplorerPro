@@ -139,6 +139,22 @@ def test_a_closed_window_stays_until_its_thread_has_finished(windows):
     assert _wait(lambda: not isValid(second))
 
 
+def test_a_closed_window_probes_no_further_drives(windows, tmp_path, monkeypatch):
+    _first, second = windows
+    browser = second.file_browser
+    second._preload_timer.stop()
+    probed = []
+    monkeypatch.setattr(browser, "_submit", lambda _token, _kind, path, *_a: probed.append(path))
+    monkeypatch.setattr(browser, "_preload_busy", False)
+    drives = [str(tmp_path / name) for name in ("a", "b", "c")]
+    browser.preload_roots(drives)
+    assert probed == drives[:1]
+    second.close()
+    browser._preload_busy = False
+    browser._preload_next()
+    assert probed == drives[:1]
+
+
 def test_an_alert_opens_one_dialog(windows, monkeypatch):
     first, second = windows
     shown = []

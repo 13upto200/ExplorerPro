@@ -303,6 +303,7 @@ class ExplorerProApp(MainWindow):
             self.privacy_monitor.status_changed.disconnect(self.status_widget.set_privacy_status)
             self.privacy_monitor.warning.disconnect(self._on_privacy_warning)
         self._preload_timer.stop()
+        self.file_browser.stop_preload()
 
         # IndexWorker stoppen (override run(), kein exec() → cancel() statt quit())
         if hasattr(self, "index_worker") and self.index_worker and self.index_worker.isRunning():

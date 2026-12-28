@@ -7,7 +7,7 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ### Fixed: „Neues Fenster“ ist bedienbar (2026-12-28)
 - **Neues Fenster (Strg+N)** war eine nicht verdrahtete Basisklasse: „Zurück“, Adresszeile, Seitenleiste und Vorschau reagierten nicht. Es entsteht jetzt ein vollständiges Fenster (`src/app.py`, `src/gui/main_window.py`).
-- Alle Fenster teilen sich einen Datenschutz-Monitor und einen Dateiindex. Der Monitor läuft, bis das letzte Fenster geschlossen ist, und eine Warnung erscheint nur in einem Fenster (Ticket `T-20261228-501989416`).
+- Alle Fenster teilen sich einen Datenschutz-Monitor und einen Dateiindex. Der Monitor läuft, bis das letzte Fenster geschlossen ist, und eine Warnung erscheint nur in einem Fenster. Ein geschlossenes Fenster prüft keine weiteren Laufwerke (Ticket `T-20261228-501989416`).
 
 ### Security & Resilience: Archiv-Engine & Archiv-Dialog-Suite (2026-11-18)
 - **Unterordner-Traversal- & Gerätenamen-Schutz (`src/gui/archive_dialog.py`)**: `_get_archive_stem` und `ArchiveExtractDialog` bereinigen Punkt-Traversal-Namen (`..tar.gz`, `...zip`, `.zip`), nachgestellte Punkte/Leerzeichen sowie reservierte Windows-Gerätenamen (`CON`, `NUL`, `COM1..9`, `LPT1..9`) und erzwingen ein echtes Kindverzeichnis unterhalb des gewählten Zielordners.
