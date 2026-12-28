@@ -15,6 +15,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 import pytest
+from PySide6.QtWidgets import QDialog
 
 from core.archive_service import is_archive
 from gui.archive_dialog import ArchiveCompressDialog, ArchiveExtractDialog, ArchiveViewerDialog, _get_archive_stem
@@ -148,9 +149,32 @@ def test_archive_compress_dialog_and_creation(sample_archives, qtbot, monkeypatc
     # Komprimierung ausführen
     dlg._start_compression()
     assert dlg.worker is not None
-    qtbot.waitUntil(lambda: target_tar.exists(), timeout=5000)
+    # Nicht schon beim Erscheinen der Datei enden: Danach folgt noch die Abschlussmeldung.
+    qtbot.waitUntil(lambda: dlg.result() == QDialog.DialogCode.Accepted, timeout=5000)
     assert target_tar.is_file()
     assert is_archive(target_tar)
+
+
+def test_no_completion_callback_after_the_dialog_was_closed(sample_archives, qtbot):
+    class Worker:
+        running = True
+
+        def isRunning(self):
+            return self.running
+
+        def cancel(self):
+            pass
+
+    dlg = ArchiveCompressDialog([], current_dir=str(sample_archives["tmpdir"]))
+    qtbot.addWidget(dlg)
+    dlg.worker = Worker()
+    calls = []
+    dlg._when_worker_stops(dlg.worker, lambda: calls.append("done"))
+    dlg.done(QDialog.DialogCode.Rejected)
+    dlg.worker.running = False
+    dlg._finish_pending_close()
+    qtbot.wait(100)
+    assert calls == []
 
 
 def test_file_browser_archive_extraction_helper(sample_archives, qtbot, monkeypatch):

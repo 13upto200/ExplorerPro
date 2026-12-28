@@ -167,6 +167,7 @@ class _ThreadAwareDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self._pending_close_result = None
+        self._closed = False
         self._close_poll_timer = QTimer(self)
         self._close_poll_timer.setInterval(20)
         self._close_poll_timer.timeout.connect(self._finish_pending_close)
@@ -202,6 +203,7 @@ class _ThreadAwareDialog(QDialog):
         if self._pending_close_result is not None:
             result = self._pending_close_result
             self._pending_close_result = None
+        self._closed = True
         super().done(result)
 
     @Slot()
@@ -212,6 +214,7 @@ class _ThreadAwareDialog(QDialog):
         result = self._pending_close_result
         self._pending_close_result = None
         if result is not None:
+            self._closed = True
             super().done(result)
 
     def closeEvent(self, event):
@@ -228,7 +231,8 @@ class _ThreadAwareDialog(QDialog):
                 lambda: self._when_worker_stops(worker, callback),
             )
             return
-        callback()
+        if not self._closed:  # keine Abschlussmeldung mehr nach dem Schließen
+            callback()
 
 
 class ArchiveCompressDialog(_ThreadAwareDialog):
