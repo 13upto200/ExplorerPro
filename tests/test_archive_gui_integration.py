@@ -15,10 +15,17 @@ import tempfile
 import zipfile
 from pathlib import Path
 import pytest
-from PySide6.QtWidgets import QDialog
+import shiboken6
+from PySide6.QtWidgets import QDialog, QMessageBox
 
 from core.archive_service import is_archive
-from gui.archive_dialog import ArchiveCompressDialog, ArchiveExtractDialog, ArchiveViewerDialog, _get_archive_stem
+from gui.archive_dialog import (
+    ArchiveCompressDialog,
+    ArchiveExtractDialog,
+    ArchiveExtractProgressDialog,
+    ArchiveViewerDialog,
+    _get_archive_stem,
+)
 from gui.preview.preview_panel import ArchivePreview
 
 
@@ -155,26 +162,95 @@ def test_archive_compress_dialog_and_creation(sample_archives, qtbot, monkeypatc
     assert is_archive(target_tar)
 
 
-def test_no_completion_callback_after_the_dialog_was_closed(sample_archives, qtbot):
-    class Worker:
-        running = True
+@pytest.fixture
+def messages(monkeypatch):
+    shown = []
+    for name in ("information", "critical", "warning"):
+        monkeypatch.setattr(QMessageBox, name, lambda *args, _name=name: shown.append(_name))
+    return shown
 
-        def isRunning(self):
-            return self.running
 
-        def cancel(self):
-            pass
+@pytest.fixture
+def slow_poll(monkeypatch):
+    """Hält die Prüfung auf das Thread-Ende an, bis der Test sie selbst auslöst."""
+    waiting = []
+    monkeypatch.setattr("gui.archive_dialog.QTimer.singleShot", lambda _ms, call: waiting.append(call))
 
-    dlg = ArchiveCompressDialog([], current_dir=str(sample_archives["tmpdir"]))
+    def run_all():
+        while waiting:
+            waiting.pop(0)()
+    return run_all
+
+
+class _StoppedLater:
+    running = True
+    _is_cancelled = False
+
+    def isRunning(self):
+        return self.running
+
+    def cancel(self):
+        self._is_cancelled = True
+
+
+def _dialog(kind, archives):
+    if kind == "compress":
+        dlg = ArchiveCompressDialog([str(archives["zip"])], current_dir=str(archives["tmpdir"]))
+        return dlg, dlg.create_btn, lambda ok: dlg._on_finished(ok, "a.zip", 1, 1)
+    if kind == "extract":
+        dlg = ArchiveExtractDialog(str(archives["zip"]))
+        return dlg, dlg.extract_btn, lambda ok: dlg._on_finished(ok, "a", 1, 1)
+    dlg = ArchiveViewerDialog(str(archives["zip"]))
+    return dlg, dlg.extract_selected_btn, lambda ok: dlg._on_selected_extract_finished(ok, "a", 1, 1)
+
+
+@pytest.mark.parametrize("ok", [True, False])
+@pytest.mark.parametrize("kind", ["compress", "extract", "view"])
+def test_closed_archive_dialog_shows_no_message_and_can_be_reopened(
+    sample_archives, qtbot, messages, slow_poll, kind, ok
+):
+    dlg, button, finish = _dialog(kind, sample_archives)
     qtbot.addWidget(dlg)
-    dlg.worker = Worker()
-    calls = []
-    dlg._when_worker_stops(dlg.worker, lambda: calls.append("done"))
+    dlg.show()
+    worker = _StoppedLater()
+    dlg.worker = dlg.extract_worker = worker
+    button.setEnabled(False)
+    finish(ok)
     dlg.done(QDialog.DialogCode.Rejected)
-    dlg.worker.running = False
+    worker.running = False
     dlg._finish_pending_close()
-    qtbot.wait(100)
-    assert calls == []
+    slow_poll()
+    if kind != "view":
+        dlg._on_error("spät")
+    assert messages == [] and button.isEnabled()
+
+    dlg.show()
+    finish(True)
+    assert messages == ["information"]
+
+
+@pytest.mark.parametrize("kind", ["compress", "extract", "view"])
+def test_deleted_archive_dialog_is_left_alone(sample_archives, qtbot, messages, slow_poll, kind):
+    dlg, _button, finish = _dialog(kind, sample_archives)
+    worker = _StoppedLater()
+    dlg.worker = dlg.extract_worker = worker
+    finish(True)
+    worker.running = False
+    shiboken6.delete(dlg)
+    slow_poll()
+    assert messages == []
+
+
+def test_extraction_reports_completion_after_the_dialog_was_closed(sample_archives, qtbot, messages, slow_poll):
+    dlg = ArchiveExtractProgressDialog(str(sample_archives["zip"]), str(sample_archives["tmpdir"] / "neu"))
+    qtbot.addWidget(dlg)
+    qtbot.waitUntil(lambda: messages == ["information"], timeout=5000)
+    messages.clear()
+    done = []
+    dlg.completed.connect(done.append)
+    dlg.done(QDialog.DialogCode.Rejected)
+    dlg._on_finished(True, "neu", 1, 1)
+    assert done[-1] is True and messages == []
 
 
 def test_file_browser_archive_extraction_helper(sample_archives, qtbot, monkeypatch):
