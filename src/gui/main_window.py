@@ -147,6 +147,9 @@ class MainWindow(QMainWindow):
     - PreviewPanel (rechts): Vorschau, Metadaten
     """
 
+    # Referenzen auf Zusatzfenster, sonst räumt der Garbage Collector sie sofort ab.
+    _child_windows = []
+
     def __init__(self):
         super().__init__()
         self.setWindowTitle("ExplorerPro")
@@ -631,19 +634,15 @@ class MainWindow(QMainWindow):
     def show_sync_panel(self):
         self.sidebar.switch_to_sync()
 
+    def _create_window(self):
+        """Erzeugt das Fenster für „Neues Fenster“; ExplorerProApp liefert ein voll verdrahtetes."""
+        return MainWindow()
+
     def _open_new_window(self):
         """Öffnet ein weiteres ExplorerPro-Fenster im aktuellen Ordner."""
-        # Referenzen sammeln, sonst raeumt der Garbage Collector die neuen
-        # Fenster sofort wieder ab.
-        if not hasattr(MainWindow, "_child_windows"):
-            MainWindow._child_windows = []
-        if not hasattr(self, "_child_windows"):
-            self._child_windows = []
-
-        window = MainWindow()
+        window = self._create_window()
         if self.file_browser.current_path:
             window.file_browser.navigate_to(self.file_browser.current_path)
-        self._child_windows.append(window)
         MainWindow._child_windows.append(window)
         window.show()
         return window

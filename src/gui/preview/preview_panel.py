@@ -381,8 +381,11 @@ class MetadataPanel(QWidget):
         if (tags, notes) == self._loaded_user_data:
             return
         try:
-            self._file_index.set_tags(self._current_path, tags.split(","))
-            self._file_index.set_note(self._current_path, notes)
+            # Nur Geändertes: Ein anderes Fenster kann das andere Feld gespeichert haben.
+            if tags != self._loaded_user_data[0]:
+                self._file_index.set_tags(self._current_path, tags.split(","))
+            if notes != self._loaded_user_data[1]:
+                self._file_index.set_note(self._current_path, notes)
         except Exception as exc:  # z. B. "database is locked" während einer Indizierung
             logging.warning("Tags/Notizen konnten nicht gespeichert werden: %s", exc)
             return

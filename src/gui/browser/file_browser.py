@@ -474,6 +474,10 @@ class FileBrowser(QWidget):
                 self._preload_queue.append(path)
         self._preload_next()
 
+    def stop_preload(self):
+        """Start no further drive; a running probe ends by itself or at its timeout."""
+        self._preload_queue.clear()
+
     def _preload_next(self):
         if self._preload_busy or not self._preload_queue:
             return
