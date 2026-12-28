@@ -27,7 +27,7 @@ description: |
 
 ## Projekt
 
-**ExplorerPro Suite** — Lokaler, datenschutzorientierter Multi-Tab-Dateimanager und Power-User-Explorer mit integrierter FTS5-Suche, Duplikaterkennung, Datei-Vorschau, Prompt-Manager und Ordnersynchronisation.
+**ExplorerPro Suite** — Lokaler, datenschutzorientierter Dateimanager und Power-User-Explorer mit integrierter FTS5-Suche, Duplikaterkennung, Datei-Vorschau, Prompt-Manager und Ordnersynchronisation.
 
 **Pfad:** `C:\_Local_DEV\repos\ExplorerPro`
 **OneDrive-Spiegel:** `C:\Users\lukas\OneDrive\.TOPICS\.SOFTWARE\DATA\REL-PUB_ExplorerPro_SUITE`
@@ -83,7 +83,7 @@ ExplorerPro/
 │   ├── core/                    # Konfiguration, SettingsManager, ThemeEngine, AppPaths
 │   ├── gui/                     # PySide6 GUI-Komponenten
 │   │   ├── main_window.py       # Hauptfenster, Toolbar, Menüleiste, View-Umschaltung
-│   │   ├── file_browser.py      # Multi-Tab QTableView mit _DnDTableView und Kontextmenüs
+│   │   ├── file_browser.py      # QTableView (ein Ordner je Fenster) mit _DnDTableView und Kontextmenüs
 │   │   ├── settings_dialog.py   # Einstellungsdialog (5 Tabs)
 │   │   ├── preview/             # Multi-Format-Vorschaupanel (Text, PDF, Bilder, Markdown)
 │   │   ├── prompt_panel.py      # Prompt-Manager mit Variablen-Interpolation

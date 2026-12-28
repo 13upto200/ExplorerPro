@@ -34,6 +34,9 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 ### Dokumentation
 - Spanische README ergänzt und in der englischen und deutschen Sprachwahl sowie in `llms.txt` verlinkt. Dokumentationssprachen bleiben von den Laufzeitsprachen getrennt.
 
+### Docs: Beschreibung an den Funktionsumfang angepasst (2026-12-28)
+- README (Englisch, Deutsch, Spanisch), `STORE_LISTING.md`, `store_package.json`, `llms.txt`, `SECURITY.md`, `THIRD_PARTY_LICENSES.txt`, `PORTIERUNGSPLAN.md` und `CLAUDE.md` beschrieben Ordner-Tabs, Breadcrumbs, eine automatische Pfadergänzung und die Kürzel Strg+T, Strg+W, Strg+Tab, Strg+F und Strg+Q. Diese Funktionen gibt es nicht. Beenden liegt auf Alt+F4 (Ticket `T-20261228-154282470`).
+
 ## [1.0.9] - 2026-10-10
 
 ### Fix: Oberfläche friert bei langsamen Laufwerken nicht mehr ein (de)

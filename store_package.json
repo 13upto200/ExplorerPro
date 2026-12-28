@@ -4,7 +4,7 @@
   "publisher_display": "Geiger",
   "identity_name": "Geiger.ExplorerPro",
   "version": "1.0.9.0",
-  "description": "Lokale Explorer-Suite mit Mehrtab-Dateibrowser, Vorschau, Datenschutzprüfung, Duplikatsuche und Offline-Workflow.",
+  "description": "Lokale Explorer-Suite mit Dateibrowser, Vorschau, Datenschutzprüfung, Duplikatsuche und Offline-Workflow.",
   "executable": "ExplorerPro.exe",
   "capabilities": "runFullTrust",
   "category": "Productivity",

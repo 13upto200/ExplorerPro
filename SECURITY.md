@@ -8,7 +8,7 @@
 
 ### Sicherheitsphilosophie & Leitlinien
 
-`file-bricks/ExplorerPro` ist als rein lokale Desktop-Explorer-Suite mit Mehrtab-Dateibrowser, integriertem Quelltext-Editor, PDF-Viewer, Datenschutz-Monitor, Duplikaterkennung und Ordnersynchronisation konzipiert. Sicherheit, Datenschutz und Geheimnisschutz basieren auf folgenden Kernprinzipien:
+`file-bricks/ExplorerPro` ist als rein lokale Desktop-Explorer-Suite mit Dateibrowser, integriertem Quelltext-Editor, PDF-Viewer, Datenschutz-Monitor, Duplikaterkennung und Ordnersynchronisation konzipiert. Sicherheit, Datenschutz und Geheimnisschutz basieren auf folgenden Kernprinzipien:
 
 - **Local-First & Zero-Egress:** ExplorerPro führt alle Dateioperationen, Volltext-Indexierungen (FTS5), Duplikatanalysen und Vorschau-Renderings 100% lokal aus. Es werden keinerlei Telemetriedaten, Nutzungsstatistiken oder Dateiinhalte über das Netzwerk übertragen.
 - **Keine Cloud-Zwangsverbindung:** Es existieren keine Zwangsverbindungen zu externen Cloud-Diensten oder Online-APIs. Die Anwendung funktioniert vollständig autark und offline.
@@ -48,7 +48,7 @@ Wir bestätigen den Eingang jeder Sicherheitsmeldung innerhalb von **48 Stunden*
 
 ### Security Principles & Core Guarantees
 
-`file-bricks/ExplorerPro` is engineered as a strictly local desktop file explorer suite featuring multi-tab file browsing, an integrated code editor, PDF viewer, privacy monitor, duplicate detection, and folder synchronization. Security, privacy, and secret protection are grounded in the following guarantees:
+`file-bricks/ExplorerPro` is engineered as a strictly local desktop file explorer suite featuring file browsing, an integrated code editor, PDF viewer, privacy monitor, duplicate detection, and folder synchronization. Security, privacy, and secret protection are grounded in the following guarantees:
 
 - **Local-First & Zero-Egress:** ExplorerPro executes all file browsing, FTS5 fulltext indexing, duplicate hashing, and preview rendering 100% locally. No user files, telemetry, or analytics are transmitted across the network.
 - **Zero Cloud Requirement:** No mandatory cloud accounts, analytics trackers, or external endpoints. The entire application operates fully offline and self-contained.

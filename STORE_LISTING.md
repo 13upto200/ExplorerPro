@@ -8,13 +8,13 @@ Lokale Explorer-Suite mit Vorschau, Suche, Datenschutzprüfung und Duplikatsuche
 ### Beschreibung (max. 10.000 Zeichen)
 ExplorerPro ist eine lokale Desktop-Suite für Menschen, die täglich mit vielen Dateien,
 Ordnern, Projekten und Recherchematerial arbeiten. Die App bündelt mehrere typische
-Power-User-Workflows in einer Oberfläche: Mehrtab-Dateibrowser, Vorschau,
+Power-User-Workflows in einer Oberfläche: Dateibrowser, Vorschau,
 Datenschutzprüfung, Duplikatsuche, Synchronisationsprofile, App-Launcher,
 Prompt-Sammlung und einen leichten Code-Editor.
 
 **Was ExplorerPro kann:**
 
-- Mehrtab-Dateibrowser mit Breadcrumbs und Kontextmenüs
+- Dateibrowser mit Ordnerbaum, Favoriten und Kontextmenüs
 - Vorschau für PDF, Bilder, Textdateien und Quellcode direkt in der App
 - Erweiterte Suche mit Filtern für Typ, Größe, Datum und Inhalt
 - Hash-basierte Duplikatsuche für große lokale Datenbestände
@@ -59,7 +59,7 @@ https://github.com/file-bricks/ExplorerPro/blob/master/SUPPORT.md
 ### Screenshot-Bedarf
 Vor der Einreichung sollten mindestens vier Store-Screenshots vorliegen:
 
-1. Mehrtab-Dateibrowser mit Breadcrumbs und Vorschau
+1. Dateibrowser mit Ordnerbaum und Vorschau
 2. Erweiterte Suche mit aktivierten Filtern
 3. Duplikatsuche mit Ergebnisliste
 4. Datenschutzprüfung oder Launcher-/Sync-Ansicht
@@ -80,13 +80,13 @@ Local explorer suite with preview, search, privacy checks, and duplicate detecti
 ### Description (max. 10,000 chars)
 ExplorerPro is a local desktop suite for people who work with many files, folders,
 projects, and research materials every day. It combines multiple power-user
-workflows in one interface: a multi-tab file browser, preview panel, privacy
+workflows in one interface: a file browser, preview panel, privacy
 checks, duplicate finder, synchronization profiles, app launcher, prompt library,
 and a lightweight code editor.
 
 **What ExplorerPro does:**
 
-- Multi-tab file browser with breadcrumbs and context menus
+- File browser with folder tree, favorites, and context menus
 - Built-in preview for PDF, images, text files, and source code
 - Advanced search with filters for type, size, date, and content
 - Hash-based duplicate detection for large local data sets

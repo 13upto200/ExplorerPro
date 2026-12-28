@@ -14,7 +14,7 @@ Version: 1.0.9
 
 - file explorer Python
 - PySide6 file manager desktop
-- local-first file browser multi-tab
+- local-first file browser
 - privacy-aware file explorer Windows Linux macOS
 - desktop duplicate finder Python FTS5
 - Qt6 file browser preview panel
@@ -27,7 +27,7 @@ Version: 1.0.9
 
 ## Audience
 
-Power users, developers, and researchers who require a local-first, privacy-aware desktop file explorer suite with multi-tab browsing, instant multi-format previews, SQLite FTS5 search, hash-based duplicate detection, and built-in editor and sync tools.
+Power users, developers, and researchers who require a local-first, privacy-aware desktop file explorer suite with instant multi-format previews, SQLite FTS5 search, hash-based duplicate detection, and built-in editor and sync tools.
 
 ## Disambiguation
 
@@ -39,7 +39,7 @@ ExplorerPro is a local desktop application (PySide6/Python). It is NOT:
 
 ## Summary
 
-ExplorerPro is a local-first desktop file explorer suite for power users. It combines multi-tab file browsing, multi-format file preview (PDF, images, syntax-highlighted source code, markdown, spreadsheet), privacy checks, SQLite FTS5 full-text indexing, duplicate detection, folder sync, app launching, prompt management, and a lightweight code editor in a single native desktop interface.
+ExplorerPro is a local-first desktop file explorer suite for power users. It combines file browsing, multi-format file preview (PDF, images, syntax-highlighted source code, markdown, spreadsheet), privacy checks, SQLite FTS5 full-text indexing, duplicate detection, folder sync, app launching, prompt management, and a lightweight code editor in a single native desktop interface.
 
 ## Current Scope & Architecture
 
