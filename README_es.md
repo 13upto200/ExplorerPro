@@ -132,7 +132,7 @@ ExplorerPro separa la presentación de la interfaz de usuario, la coordinación 
 +--------------------------------------------------------------------------------------------------+
 |                             EXPLORERPRO SUITE ARCHITECTURAL TOPOLOGY                             |
 +--------------------------------------------------------------------------------------------------+
-| [VIEW 1: USER INTERFACE, FILE LIST PRESENTATION & DOCKING CONTROLS]                              |
+| [VIEW 1: USER INTERFACE, FILE LIST PRESENTATION & PANELS]                                        |
 |   * MainWindow & Menus  : PySide6 QMainWindow, editable path bar, resizable panels               |
 |   * File Browser        : FileBrowser QTableView with custom sort/filter, icon cache, drag & drop|
 |   * Document Previews   : PyMuPDF PDF render, QSyntaxHighlighter code editor, Excel/CSV table    |
@@ -556,7 +556,7 @@ ExplorerPro ofrece un control completo mediante teclado para facilitar una naveg
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> | Navegador | Crear una carpeta nueva en el directorio actual |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> | Navegador | Crear un archivo de texto en blanco |
 | <kbd>Ctrl</kbd> + <kbd>M</kbd> | Navegador | Abrir el diálogo de renombrado por lotes para los elementos seleccionados |
-| <kbd>F5</kbd> | Global | Actualizar la lista del directorio actual |
+| <kbd>F5</kbd> | Ventana principal | Actualizar la lista del directorio actual |
 | <kbd>Alt</kbd> + <kbd>Left</kbd> | Navegador | Retroceder en el historial de carpetas |
 | <kbd>Alt</kbd> + <kbd>Right</kbd> | Navegador | Avanzar en el historial de carpetas |
 | <kbd>Alt</kbd> + <kbd>Up</kbd> | Navegador | Subir al directorio superior |

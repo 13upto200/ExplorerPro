@@ -67,7 +67,7 @@ English Search Queries:
 - privacy-first file manager zero egress
 - pdf viewer markdown preview file explorer
 - offline directory sync tool python
-- tabbed file manager windows 11
+- multi window file manager windows 11
 - accessible desktop file explorer screen reader
 
 German Search Queries:
@@ -78,7 +78,7 @@ German Search Queries:
 - ordner synchronisieren offline python
 - datenschutz dateimanager zero egress
 - pdf und markdown vorschau desktop
-- mehtab dateibrowser windows 11
+- dateimanager mehrere fenster windows 11
 - lokaler dateimanager ohne telemetrie
 
 

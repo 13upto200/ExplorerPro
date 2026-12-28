@@ -555,7 +555,7 @@ ExplorerPro bietet umfassende Tastatursteuerung für maximale Arbeitseffizienz:
 | <kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>N</kbd> | Browser | Neuen Ordner im aktuellen Verzeichnis anlegen |
 | <kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>T</kbd> | Browser | Neue leere Textdatei erstellen |
 | <kbd>Strg</kbd> + <kbd>M</kbd> | Browser | Mehrfach-Umbenennungsdialog für Auswahl öffnen |
-| <kbd>F5</kbd> | Global | Aktuelle Verzeichnisansicht aktualisieren |
+| <kbd>F5</kbd> | Hauptfenster | Aktuelle Verzeichnisansicht aktualisieren |
 | <kbd>Alt</kbd> + <kbd>Links</kbd> | Browser | Im Ordnerverlauf zurückblättern |
 | <kbd>Alt</kbd> + <kbd>Rechts</kbd> | Browser | Im Ordnerverlauf vorwärtsblättern |
 | <kbd>Alt</kbd> + <kbd>Nach oben</kbd> | Browser | In übergeordneten Ordner wechseln |
