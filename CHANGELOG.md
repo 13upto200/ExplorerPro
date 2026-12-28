@@ -38,6 +38,9 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 ### Dokumentation
 - Spanische README ergänzt und in der englischen und deutschen Sprachwahl sowie in `llms.txt` verlinkt. Dokumentationssprachen bleiben von den Laufzeitsprachen getrennt.
 
+### Fix: Archiv-Dialog meldet nach dem Schließen nichts mehr (2026-12-28)
+- Wer einen Archiv-Dialog während der Arbeit schließt, bekommt danach keine Abschluss- oder Fehlermeldung mehr. Wird das Elternfenster geschlossen, greift der Dialog nicht mehr auf gelöschte Objekte zu. Der zugehörige Test wartet jetzt auf den Abschluss statt auf die Datei; sein vorzeitiges Ende konnte den Testprozess mit einem Speicherfehler beenden (Ticket `T-20261228-875108373`).
+
 ## [1.0.9] - 2026-10-10
 
 ### Fix: Oberfläche friert bei langsamen Laufwerken nicht mehr ein (de)
