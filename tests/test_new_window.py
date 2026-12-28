@@ -14,8 +14,10 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from PySide6.QtCore import QThread
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
+from shiboken6 import isValid
 
 import app as app_module
 from app import ExplorerProApp
@@ -31,8 +33,9 @@ def windows(tmp_path, monkeypatch):
     second = first._open_new_window()
     yield first, second
     for window in (second, first):
-        window.close()
-        window.deleteLater()
+        if isValid(window):
+            window.close()
+            window.deleteLater()
 
 
 def _wait(condition):
@@ -86,9 +89,61 @@ def test_opening_a_window_does_not_change_the_monitor(windows):
     third.close()
 
 
+def test_windows_do_not_overwrite_each_others_tags_and_notes(windows, tmp_path):
+    target = tmp_path / "a.txt"
+    target.write_text("x", encoding="utf-8")
+    first, second = windows
+    panels = [window.preview_panel.metadata_panel for window in windows]
+    first.file_index.index_file(str(target))
+    for panel in panels:
+        panel._current_path = str(target)
+        panel._load_user_data(str(target))
+    panels[0].tags_edit.setText("wichtig")
+    panels[1].notes_edit.setPlainText("Notiz")
+    index = first.file_index
+    first.close()
+    second.close()
+    assert index.get_tags(str(target)) == ["wichtig"]
+    assert index.get_note(str(target)) == "Notiz"
+
+
+def test_a_closed_window_is_released(windows):
+    first, second = windows
+    second.close()
+    first.privacy_monitor.warning.emit("x")
+    assert "x" not in second.statusBar().currentMessage()
+    assert _wait(lambda: not isValid(second))
+    assert second not in ExplorerProApp._child_windows
+    assert isValid(first)
+
+
+def test_a_closed_window_stays_until_its_thread_has_finished(windows):
+    class Worker(QThread):
+        stop = False
+
+        def run(self):
+            while not self.stop:
+                self.msleep(10)
+
+    _first, second = windows
+    worker = second.sidebar.some_worker = Worker()
+    worker.start()
+    try:
+        assert _wait(worker.isRunning)
+        second.close()
+        QTest.qWait(1300)
+        assert isValid(second)
+    finally:
+        worker.stop = True
+        worker.wait()
+    assert _wait(lambda: not isValid(second))
+
+
 def test_an_alert_opens_one_dialog(windows, monkeypatch):
-    first, _second = windows
+    first, second = windows
     shown = []
+    monkeypatch.setattr(first, "isActiveWindow", lambda: not shown)
+    monkeypatch.setattr(second, "isActiveWindow", lambda: bool(shown))  # the focus moves meanwhile
 
     class Box:
         Icon = ButtonRole = StandardButton = SimpleNamespace(Warning=0, ActionRole=0, Ok=0)

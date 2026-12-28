@@ -9,7 +9,8 @@ import logging
 from pathlib import Path
 
 from PySide6.QtWidgets import QMessageBox
-from PySide6.QtCore import QSettings, QTimer
+from PySide6.QtCore import QObject, QSettings, QThread, QTimer
+from shiboken6 import isValid
 
 from gui.main_window import MainWindow
 from modules.privacy.privacy_monitor import PrivacyMonitor
@@ -50,7 +51,12 @@ class ExplorerProApp(MainWindow):
         self._apply_settings(startup=True)
 
         # Keep every drive's start page ready, shortly after the window is up.
-        QTimer.singleShot(800, lambda: self.file_browser.preload_roots(self.sidebar.drive_paths()))
+        self._preload_timer = QTimer(self)
+        self._preload_timer.setSingleShot(True)
+        self._preload_timer.timeout.connect(
+            lambda: self.file_browser.preload_roots(self.sidebar.drive_paths())
+        )
+        self._preload_timer.start(800)
 
         logging.info("ExplorerPro gestartet")
 
@@ -74,11 +80,14 @@ class ExplorerProApp(MainWindow):
             self.status_widget.set_privacy_status
         )
         self.privacy_monitor.warning.connect(self._on_privacy_warning)
-        self.privacy_monitor.alert.connect(self._on_privacy_alert)
+        self._listens_to_monitor = True
 
         if source is not None:
             self.status_widget.set_privacy_status(self.privacy_monitor.status)
             return
+
+        # Nur eine Verbindung für alle Fenster, sonst gäbe es je Fenster einen Dialog
+        self.privacy_monitor.alert.connect(self._dispatch_privacy_alert)
 
         # Monitor starten (sofern in den Einstellungen nicht deaktiviert)
         if SettingsManager.instance().get("privacy", "enable_clipboard_monitor", True):
@@ -192,13 +201,15 @@ class ExplorerProApp(MainWindow):
         """Handler für Datenschutz-Warnungen"""
         self.statusBar().showMessage(f"⚠️ {message}", 5000)
 
+    def _dispatch_privacy_alert(self, alert):
+        """Meldet einen Alarm im aktiven Fenster, sonst im zuletzt geöffneten"""
+        windows = ExplorerProApp._open_windows or [self]
+        window = next((w for w in windows if w.isActiveWindow()), windows[-1])
+        window._on_privacy_alert(alert)
+
     def _on_privacy_alert(self, alert):
         """Handler für Datenschutz-Alerts"""
         if alert.status.value != 'red':
-            return
-        # Alle Fenster hören denselben Monitor: nur das aktive (sonst das neueste) meldet.
-        windows = ExplorerProApp._open_windows
-        if windows and self is not next((w for w in windows if w.isActiveWindow()), windows[-1]):
             return
         if not SettingsManager.instance().get("privacy", "show_notifications", True):
             return
@@ -287,6 +298,11 @@ class ExplorerProApp(MainWindow):
             windows.remove(self)
         if not any(w.privacy_monitor is self.privacy_monitor for w in windows):
             self.privacy_monitor.stop()
+        if self._listens_to_monitor:
+            self._listens_to_monitor = False
+            self.privacy_monitor.status_changed.disconnect(self.status_widget.set_privacy_status)
+            self.privacy_monitor.warning.disconnect(self._on_privacy_warning)
+        self._preload_timer.stop()
 
         # IndexWorker stoppen (override run(), kein exec() → cancel() statt quit())
         if hasattr(self, "index_worker") and self.index_worker and self.index_worker.isRunning():
@@ -317,3 +333,23 @@ class ExplorerProApp(MainWindow):
 
         logging.info("ExplorerPro beendet")
         super().closeEvent(event)
+        QTimer.singleShot(0, self._release)  # erst danach gilt das Fenster als unsichtbar
+
+    def _has_background_work(self) -> bool:
+        if self.file_browser._tokens:
+            return True
+        for obj in (self, *self.findChildren(QObject)):
+            for value in (obj, *getattr(obj, "__dict__", {}).values()):
+                if isinstance(value, QThread) and isValid(value) and value.isRunning():
+                    return True
+        return False
+
+    def _release(self):
+        """Gibt ein geschlossenes Zusatzfenster frei, sobald nichts mehr darin läuft"""
+        if self not in MainWindow._child_windows or self.isVisible():
+            return
+        if self._has_background_work():  # z. B. Archiv oder Sync: ein laufender Thread darf nicht weg
+            QTimer.singleShot(1000, self._release)
+            return
+        MainWindow._child_windows.remove(self)
+        self.deleteLater()
