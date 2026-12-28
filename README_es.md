@@ -94,7 +94,7 @@ ExplorerPro separa la presentación de la interfaz de usuario, la coordinación 
 +---------------------------------------------------------------------------------+
 |                                 USER INTERFACE                                  |
 |   +------------------------------------+   +--------------------------------+   |
-|   | MainWindow (Docking & Menus)       |   | FileBrowser (Sortable Table)   |   |
+|   | MainWindow (Panels & Menus)        |   | FileBrowser (Sortable Table)   |   |
 |   +------------------------------------+   +--------------------------------+   |
 |   +------------------------------------+   +--------------------------------+   |
 |   | PreviewPanel (PyMuPDF, Code, XLSX) |   | SidebarPanel (Tree, Favorites) |   |
@@ -133,7 +133,7 @@ ExplorerPro separa la presentación de la interfaz de usuario, la coordinación 
 |                             EXPLORERPRO SUITE ARCHITECTURAL TOPOLOGY                             |
 +--------------------------------------------------------------------------------------------------+
 | [VIEW 1: USER INTERFACE, FILE LIST PRESENTATION & DOCKING CONTROLS]                              |
-|   * MainWindow & Menus  : PySide6 QMainWindow, QTabWidget, editable path bar, dockable panels    |
+|   * MainWindow & Menus  : PySide6 QMainWindow, editable path bar, resizable panels               |
 |   * File Browser        : FileBrowser QTableView with custom sort/filter, icon cache, drag & drop|
 |   * Document Previews   : PyMuPDF PDF render, QSyntaxHighlighter code editor, Excel/CSV table    |
 |   * Dialog Toolset      : DuplicateFinder, BatchRenamer, ChecksumDialog, DiffDialog, Settings    |
@@ -241,7 +241,7 @@ ExplorerPro separa la presentación de la interfaz de usuario, la coordinación 
 ```mermaid
 flowchart TD
     subgraph UI ["PySide6 Desktop UI Layer (Qt 6)"]
-        MW["MainWindow\n(Docking, Toolbars, Menu, Language Switcher)"]
+        MW["MainWindow\n(Resizable Panels, Toolbars, Menu, Language Switcher)"]
         TB["FileBrowser\n(_DnDTableView, ContextMenu)"]
         PV["PreviewPanel\n(PyMuPDF PDF, Images, Markdown, Syntax View)"]
         SB["SidebarPanel\n(Directory Tree, Favorites, App Launcher)"]
@@ -556,12 +556,12 @@ ExplorerPro ofrece un control completo mediante teclado para facilitar una naveg
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> | Navegador | Crear una carpeta nueva en el directorio actual |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> | Navegador | Crear un archivo de texto en blanco |
 | <kbd>Ctrl</kbd> + <kbd>M</kbd> | Navegador | Abrir el diálogo de renombrado por lotes para los elementos seleccionados |
-| <kbd>F5</kbd> | Global | Actualizar la lista del directorio actual y la vista previa del archivo |
+| <kbd>F5</kbd> | Global | Actualizar la lista del directorio actual |
 | <kbd>Alt</kbd> + <kbd>Left</kbd> | Navegador | Retroceder en el historial de carpetas |
 | <kbd>Alt</kbd> + <kbd>Right</kbd> | Navegador | Avanzar en el historial de carpetas |
 | <kbd>Alt</kbd> + <kbd>Up</kbd> | Navegador | Subir al directorio superior |
 | <kbd>Ctrl</kbd> + <kbd>,</kbd> | Global | Abrir el diálogo de ajustes de la aplicación (5 pestañas) |
-| <kbd>Alt</kbd> + <kbd>F4</kbd> | Global | Salir de la aplicación de forma segura |
+| <kbd>Alt</kbd> + <kbd>F4</kbd> | Global | Cerrar la ventana actual; al cerrar la última termina la aplicación |
 
 ---
 

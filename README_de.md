@@ -93,7 +93,7 @@ ExplorerPro trennt Benutzeroberflächen-Präsentation, Anwendungs-Lebenszyklusko
 +---------------------------------------------------------------------------------+
 |                                 BENUTZEROBERFLÄCHE                              |
 |   +------------------------------------+   +--------------------------------+   |
-|   | MainWindow (Docking & Menüs)       |   | FileBrowser (Dateitabelle)     |   |
+|   | MainWindow (Panels & Menüs)        |   | FileBrowser (Dateitabelle)     |   |
 |   +------------------------------------+   +--------------------------------+   |
 |   +------------------------------------+   +--------------------------------+   |
 |   | PreviewPanel (PyMuPDF, Code, XLSX) |   | SidebarPanel (Baum, Favoriten) |   |
@@ -131,8 +131,8 @@ ExplorerPro trennt Benutzeroberflächen-Präsentation, Anwendungs-Lebenszyklusko
 +--------------------------------------------------------------------------------------------------+
 |                             EXPLORERPRO SUITE ARCHITEKTUR-TOPOLOGIE                              |
 +--------------------------------------------------------------------------------------------------+
-| [SICHT 1: BENUTZEROBERFLÄCHE, DATEILISTE & DOCKING-STEUERUNG]                                    |
-|   * Hauptfenster & Menü : PySide6 QMainWindow, QTabWidget, Adresszeile, andockbare Panels        |
+| [SICHT 1: BENUTZEROBERFLÄCHE, DATEILISTE & PANELS]                                               |
+|   * Hauptfenster & Menü : PySide6 QMainWindow, Adresszeile, Panels mit Trennleisten              |
 |   * Dateibrowser        : FileBrowser QTableView mit Sortierung, Filter, Icon-Cache, Drag & Drop |
 |   * Dokumentenvorschau  : PyMuPDF PDF-Render, QSyntaxHighlighter Editor, Excel/CSV Tabellen     |
 |   * Dialog-Werkzeuge    : Duplikatfinder, Mehrfachumbenennung, Prüfsummen, Diff-Viewer, Optionen |
@@ -240,7 +240,7 @@ ExplorerPro trennt Benutzeroberflächen-Präsentation, Anwendungs-Lebenszyklusko
 ```mermaid
 flowchart TD
     subgraph UI ["PySide6 Desktop UI-Schicht (Qt 6)"]
-        MW["MainWindow\n(Docking, Toolbars, Menü, Sprachumschalter)"]
+        MW["MainWindow\n(Panels, Toolbars, Menü, Sprachumschalter)"]
         TB["FileBrowser\n(_DnDTableView, Kontextmenü)"]
         PV["PreviewPanel\n(PyMuPDF PDF, Bilder, Markdown, Quellcode-View)"]
         SB["SidebarPanel\n(Verzeichnisbaum, Favoriten, App-Starter)"]
@@ -555,12 +555,12 @@ ExplorerPro bietet umfassende Tastatursteuerung für maximale Arbeitseffizienz:
 | <kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>N</kbd> | Browser | Neuen Ordner im aktuellen Verzeichnis anlegen |
 | <kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>T</kbd> | Browser | Neue leere Textdatei erstellen |
 | <kbd>Strg</kbd> + <kbd>M</kbd> | Browser | Mehrfach-Umbenennungsdialog für Auswahl öffnen |
-| <kbd>F5</kbd> | Global | Aktuelle Verzeichnisansicht und Vorschau aktualisieren |
+| <kbd>F5</kbd> | Global | Aktuelle Verzeichnisansicht aktualisieren |
 | <kbd>Alt</kbd> + <kbd>Links</kbd> | Browser | Im Ordnerverlauf zurückblättern |
 | <kbd>Alt</kbd> + <kbd>Rechts</kbd> | Browser | Im Ordnerverlauf vorwärtsblättern |
 | <kbd>Alt</kbd> + <kbd>Nach oben</kbd> | Browser | In übergeordneten Ordner wechseln |
 | <kbd>Strg</kbd> + <kbd>,</kbd> | Global | Anwendungs-Einstellungen öffnen (5 Tabs) |
-| <kbd>Alt</kbd> + <kbd>F4</kbd> | Global | Anwendung sicher beenden |
+| <kbd>Alt</kbd> + <kbd>F4</kbd> | Global | Aktuelles Fenster schließen; mit dem letzten Fenster endet die Anwendung |
 
 ---
 
