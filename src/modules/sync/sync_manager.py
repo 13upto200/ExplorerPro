@@ -22,6 +22,7 @@ import json
 import os
 import shutil
 
+from core.worker_shutdown import keep_until_finished
 from translator import t
 
 
@@ -797,6 +798,7 @@ class SyncPanel(QWidget):
         )
         self.sync_worker.finished_sync.connect(self._on_sync_finished)
         self.sync_worker.error.connect(self._on_error)
+        keep_until_finished(self.sync_worker)
         self.sync_worker.start()
 
     @Slot(int, int, str)

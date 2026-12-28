@@ -15,9 +15,9 @@ from typing import List, Optional
 import zipfile
 
 from shiboken6 import isValid
-from PySide6.QtCore import QEvent, QObject, Qt, QTimer, Signal, Slot
+from PySide6.QtCore import Qt, QTimer, Signal, Slot
 from PySide6.QtWidgets import (
-    QApplication, QCheckBox, QComboBox, QDialog, QFileDialog,
+    QCheckBox, QComboBox, QDialog, QFileDialog,
     QFormLayout, QGroupBox, QHBoxLayout, QHeaderView, QLabel,
     QLineEdit, QMessageBox, QProgressBar, QPushButton,
     QTableWidget, QTableWidgetItem, QVBoxLayout
@@ -27,6 +27,7 @@ from core.archive_service import (
     ArchiveCompressWorker, ArchiveExtractWorker, ArchiveTestWorker,
     format_bytes, inspect_archive
 )
+from core.worker_shutdown import keep_until_finished
 from translator import t
 
 
@@ -72,92 +73,6 @@ def _get_archive_stem(path: str) -> str:
         return f"_{stem}"
 
     return stem
-
-
-class _ArchiveWorkerShutdownGuard(QObject):
-    """Hält das Qt-Ereignisloop offen, bis Archiv-Threads sicher beendet sind."""
-
-    def __init__(self, app):
-        super().__init__(app)
-        self._app = app
-        self._workers = {}
-        self._quit_pending = False
-        self._allow_next_quit = False
-        self._poll_timer = QTimer(self)
-        self._poll_timer.setInterval(20)
-        self._poll_timer.timeout.connect(self._poll_workers)
-        app.installEventFilter(self)
-
-    def belongs_to(self, app) -> bool:
-        return self._app is app
-
-    def track(self, worker):
-        self._workers[id(worker)] = worker
-        if not self._poll_timer.isActive():
-            self._poll_timer.start()
-
-    def _running_workers(self):
-        running = []
-        stopped = []
-        for worker_id, worker in tuple(self._workers.items()):
-            try:
-                if worker.isRunning():
-                    running.append(worker)
-                else:
-                    stopped.append(worker_id)
-            except RuntimeError:
-                stopped.append(worker_id)
-        for worker_id in stopped:
-            self._workers.pop(worker_id, None)
-        return running
-
-    def eventFilter(self, watched, event):
-        if watched is self._app and event.type() == QEvent.Type.Quit:
-            if self._allow_next_quit:
-                self._allow_next_quit = False
-                return False
-            running = self._running_workers()
-            if running:
-                event.ignore()
-                self._quit_pending = True
-                for worker in running:
-                    owner = worker.parent()
-                    if isinstance(owner, _ThreadAwareDialog):
-                        owner.done(QDialog.DialogCode.Rejected)
-                    cancel = getattr(worker, "cancel", None)
-                    if callable(cancel):
-                        cancel()
-                if not self._poll_timer.isActive():
-                    self._poll_timer.start()
-                return True
-        return super().eventFilter(watched, event)
-
-    @Slot()
-    def _poll_workers(self):
-        if self._running_workers():
-            return
-        self._poll_timer.stop()
-        if self._quit_pending:
-            self._quit_pending = False
-            self._allow_next_quit = True
-            QTimer.singleShot(0, self._app.quit)
-
-
-_archive_worker_shutdown_guard = None
-
-
-def _track_archive_worker(worker):
-    """Behält gestartete Archiv-Threads auch über ein QApplication.quit hinweg."""
-    global _archive_worker_shutdown_guard
-    app = QApplication.instance()
-    if app is None:
-        return
-    if (
-        _archive_worker_shutdown_guard is None
-        or not _archive_worker_shutdown_guard.belongs_to(app)
-    ):
-        _archive_worker_shutdown_guard = _ArchiveWorkerShutdownGuard(app)
-    _archive_worker_shutdown_guard.track(worker)
 
 
 class _ThreadAwareDialog(QDialog):
@@ -420,7 +335,7 @@ class ArchiveCompressDialog(_ThreadAwareDialog):
             compresslevel=comp_level,
             parent=self
         )
-        _track_archive_worker(self.worker)
+        keep_until_finished(self.worker)
         self.worker.progress.connect(self._on_progress)
         self.worker.finished.connect(self._on_finished)
         self.worker.error.connect(self._on_error)
@@ -442,8 +357,6 @@ class ArchiveCompressDialog(_ThreadAwareDialog):
         )
 
     def _finish_compression(self, success: bool, dest_path: str, count: int, total_bytes: int):
-        if self._pending_close_result is not None:
-            return
         self.progress_bar.setVisible(False)
         self.create_btn.setEnabled(True)
         self.dest_edit.setEnabled(True)
@@ -451,7 +364,12 @@ class ArchiveCompressDialog(_ThreadAwareDialog):
 
         if success:
             self.created_archive = dest_path
-        if self._closed:
+            self.status_label.setText(t("Archiv erstellt"))
+        elif self.worker and self.worker._is_cancelled:
+            self.status_label.setText(t("Vorgang abgebrochen."))
+        else:
+            self.status_label.setText(t("Erstellung fehlgeschlagen."))
+        if self._pending_close_result is not None or self._closed:
             return
         if success:
             formatted_size = format_bytes(total_bytes)
@@ -463,11 +381,6 @@ class ArchiveCompressDialog(_ThreadAwareDialog):
                 + f"{count} " + t("Elemente") + f" ({formatted_size})"
             )
             self.accept()
-        else:
-            if self.worker and self.worker._is_cancelled:
-                self.status_label.setText(t("Vorgang abgebrochen."))
-            else:
-                self.status_label.setText(t("Erstellung fehlgeschlagen."))
 
     @Slot(str)
     def _on_error(self, err_msg: str):
@@ -627,7 +540,7 @@ class ArchiveExtractDialog(_ThreadAwareDialog):
             overwrite=overwrite,
             parent=self
         )
-        _track_archive_worker(self.worker)
+        keep_until_finished(self.worker)
         self.worker.progress.connect(self._on_progress)
         self.worker.finished.connect(self._on_finished)
         self.worker.error.connect(self._on_error)
@@ -649,15 +562,18 @@ class ArchiveExtractDialog(_ThreadAwareDialog):
         )
 
     def _finish_extraction(self, success: bool, target_dir: str, count: int, total_bytes: int):
-        if self._pending_close_result is not None:
-            return
         self.progress_bar.setVisible(False)
         self.extract_btn.setEnabled(True)
         self.target_edit.setEnabled(True)
         self.subfolder_cb.setEnabled(True)
         self.overwrite_cb.setEnabled(True)
-
-        if self._closed:
+        if success:
+            self.status_label.setText(t("Erfolgreich entpackt"))
+        elif self.worker and self.worker._is_cancelled:
+            self.status_label.setText(t("Vorgang abgebrochen."))
+        else:
+            self.status_label.setText(t("Entpacken fehlgeschlagen."))
+        if self._pending_close_result is not None or self._closed:
             return
         if success:
             formatted_size = format_bytes(total_bytes)
@@ -669,11 +585,6 @@ class ArchiveExtractDialog(_ThreadAwareDialog):
                 + f"{count} " + t("Dateien") + f" ({formatted_size})"
             )
             self.accept()
-        else:
-            if self.worker and self.worker._is_cancelled:
-                self.status_label.setText(t("Vorgang abgebrochen."))
-            else:
-                self.status_label.setText(t("Entpacken fehlgeschlagen."))
 
     @Slot(str)
     def _on_error(self, err_msg: str):
@@ -850,7 +761,7 @@ class ArchiveViewerDialog(_ThreadAwareDialog):
         self.test_btn.setEnabled(False)
 
         self.test_worker = ArchiveTestWorker(self.zip_path, parent=self)
-        _track_archive_worker(self.test_worker)
+        keep_until_finished(self.test_worker)
         self.test_worker.finished.connect(self._on_test_finished)
         self.test_worker.start()
 
@@ -862,8 +773,6 @@ class ArchiveViewerDialog(_ThreadAwareDialog):
         )
 
     def _finish_integrity_test(self, is_valid: bool, msg: str):
-        if self._pending_close_result is not None:
-            return
         self.test_btn.setEnabled(True)
         if is_valid:
             self.integrity_label.setText("✅ " + t("Archiv ist fehlerfrei (CRC-Prüfung bestanden)"))
@@ -920,7 +829,7 @@ class ArchiveViewerDialog(_ThreadAwareDialog):
             overwrite=True,
             parent=self
         )
-        _track_archive_worker(self.extract_worker)
+        keep_until_finished(self.extract_worker)
         self.extract_worker.error.connect(self._on_selected_extract_error)
         self.extract_worker.finished.connect(
             lambda success, target, count, total: self._on_selected_extract_finished(
@@ -947,15 +856,15 @@ class ArchiveViewerDialog(_ThreadAwareDialog):
     def _finish_selected_extraction(
         self, success: bool, target_dir: str, count: int, total_bytes: int
     ):
-        if self._pending_close_result is not None:
-            return
         self.extract_selected_btn.setEnabled(True)
         self.extract_all_btn.setEnabled(True)
         self.test_btn.setEnabled(True)
-        if self._closed:
+        message = self._extract_error or t("Vorgang abgebrochen.")
+        self.integrity_label.setText(
+            t("Erfolgreich entpackt") if success else t("Entpacken fehlgeschlagen.") + " " + message)
+        if self._pending_close_result is not None or self._closed:
             return
         if success:
-            self.integrity_label.setText(t("Erfolgreich entpackt"))
             QMessageBox.information(
                 self,
                 t("Auswahl entpackt"),
@@ -963,8 +872,6 @@ class ArchiveViewerDialog(_ThreadAwareDialog):
                 + target_dir,
             )
         else:
-            message = self._extract_error or t("Vorgang abgebrochen.")
-            self.integrity_label.setText(t("Entpacken fehlgeschlagen.") + " " + message)
             QMessageBox.critical(self, t("Fehler beim Entpacken"), message)
 
 
@@ -992,7 +899,7 @@ class ArchiveExtractProgressDialog(_ThreadAwareDialog):
         layout.addWidget(self.cancel_btn)
 
         self.worker = ArchiveExtractWorker(zip_path, target_dir, parent=self)
-        _track_archive_worker(self.worker)
+        keep_until_finished(self.worker)
         self.worker.progress.connect(self._on_progress)
         self.worker.error.connect(self._on_error)
         self.worker.finished.connect(self._on_finished)
@@ -1073,7 +980,7 @@ class ArchiveIntegrityProgressDialog(_ThreadAwareDialog):
         layout.addWidget(self.close_btn)
 
         self.test_worker = ArchiveTestWorker(zip_path, parent=self)
-        _track_archive_worker(self.test_worker)
+        keep_until_finished(self.test_worker)
         self.test_worker.finished.connect(self._on_finished)
         self.test_worker.start()
 
